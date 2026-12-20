@@ -2,8 +2,6 @@
 
 Dự án cá nhân trong chương trình thực tập AI — xây dựng một phần mềm ứng dụng AI hoàn chỉnh trong 2 tuần.
 
-**Tác giả**: Nguyễn Tấn Dũng — Cử nhân AI, Đại học FPT Hà Nội
-
 ## Trạng thái
 
 🔍 **Giai đoạn nghiên cứu** — đang đánh giá và chốt đề tài.

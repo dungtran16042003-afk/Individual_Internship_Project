@@ -36,7 +36,7 @@ Các đề tài 6–10 bị loại vì phổ biến, khó lấy dữ liệu, ho�
 ### 1. Text-to-SQL — hỏi dữ liệu kinh doanh bằng tiếng Việt
 
 - **Điểm mạnh**: demo trực quan (câu hỏi → biểu đồ); nhiều thử thách kỹ thuật thật (chọn đúng bảng trong database lớn, vòng tự sửa lỗi truy vấn, bảo mật chỉ cho đọc, đo độ chính xác bằng bộ câu hỏi mẫu); có sẵn database mẫu miễn phí để phát triển.
-- **Hướng khác biệt**: hỗ trợ cả SQL và MongoDB, tận dụng kinh nghiệm sẵn có về MongoDB và agent gọi tool.
+- **Hướng khác biệt**: hỗ trợ cả SQL và MongoDB.
 - **Rủi ro**: độ chính xác với câu hỏi tiếng Việt phức tạp; cần bộ câu hỏi đánh giá tự xây.
 
 ### 2. Phân tích rủi ro hợp đồng
