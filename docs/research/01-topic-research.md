@@ -31,21 +31,25 @@
 
 Các đề tài 6–10 bị loại vì phổ biến, khó lấy dữ liệu, hoặc chưa đủ độ sâu kỹ thuật.
 
-## Shortlist
+## Vòng 2: so sánh shortlist
 
-### 1. Text-to-SQL — hỏi dữ liệu kinh doanh bằng tiếng Việt
+Nghiên cứu chi tiết từng đề tài:
 
-- **Điểm mạnh**: demo trực quan (câu hỏi → biểu đồ); nhiều thử thách kỹ thuật thật (chọn đúng bảng trong database lớn, vòng tự sửa lỗi truy vấn, bảo mật chỉ cho đọc, đo độ chính xác bằng bộ câu hỏi mẫu); có sẵn database mẫu miễn phí để phát triển.
-- **Hướng khác biệt**: hỗ trợ cả SQL và MongoDB.
-- **Rủi ro**: độ chính xác với câu hỏi tiếng Việt phức tạp; cần bộ câu hỏi đánh giá tự xây.
+- [Đề tài A — Text-to-SQL](02-text-to-sql.md)
+- [Đề tài B — Phân tích rủi ro hợp đồng](03-contract-risk.md)
 
-### 2. Phân tích rủi ro hợp đồng
+| Tiêu chí | A. Text-to-SQL | B. Rủi ro hợp đồng |
+|---|---|---|
+| Độ sâu kỹ thuật | ★★★★★ schema linking, tự sửa, bảo mật nhiều lớp | ★★★★☆ xử lý tài liệu, RAG, phân loại |
+| Khả thi trong 2 tuần | ★★★★☆ | ★★★☆☆ khâu tách điều khoản tốn công |
+| Độ khác biệt | ★★★★☆ | ★★★★★ ít sản phẩm cho người không chuyên luật tại VN |
+| Khả năng demo | ★★★★★ hỏi → biểu đồ trong vài giây | ★★★★☆ |
+| Dữ liệu đánh giá | ★★★★★ database mẫu có sẵn, kết quả kiểm chứng tự động | ★★★☆☆ phải tự gắn nhãn, cần kiến thức pháp lý |
+| Rủi ro | Độ chính xác với câu hỏi phức tạp | Trách nhiệm khi đưa ra nhận định pháp lý |
 
-- **Điểm mạnh**: ý nghĩa thực tế cao với doanh nghiệp Việt Nam, ít người làm.
-- **Rủi ro**: phải tự xây bộ dữ liệu đánh giá; kết quả pháp lý chỉ mang tính tham khảo.
+**Đánh giá sơ bộ:** nghiêng về **Đề tài A** vì kiểm chứng kết quả được tự động và khách quan (so sánh kết quả truy vấn), phù hợp với mục tiêu "đo lường được". Quyết định cuối cùng ghi trong [decisions.md](../decisions.md).
 
 ## Bước tiếp theo
 
-- Nghiên cứu các sản phẩm tương tự trên thị trường để tìm điểm khác biệt.
-- Chốt đề tài, ghi vào `docs/decisions.md`.
+- Chốt đề tài, ghi vào [decisions.md](../decisions.md).
 - Vẽ mindmap top-down cho đề tài đã chốt.
