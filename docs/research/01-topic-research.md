@@ -1,0 +1,51 @@
+# Nghiên cứu và lựa chọn đề tài
+
+## Yêu cầu đề tài
+
+- Phần mềm ứng dụng AI, dùng được thực tế, có người dùng và pain point rõ ràng.
+- Đủ phức tạp để thể hiện kỹ năng kỹ thuật.
+- Hoàn thành trong 2 tuần.
+- Có chỗ để áp dụng clean code, SOLID và design pattern một cách tự nhiên.
+
+## Tiêu chí đánh giá
+
+1. **Độ sâu kỹ thuật**: có thử thách kỹ thuật thật, không chỉ gọi API.
+2. **Khả thi**: làm xong MVP trong 2 tuần.
+3. **Độc đáo**: không trùng các đề tài phổ biến.
+4. **Khả năng demo**: thể hiện được giá trị trong vài phút.
+
+## 10 đề tài đã xem xét
+
+| # | Đề tài | Người dùng và pain point | Kỹ thuật chính | Đánh giá |
+|---|---|---|---|---|
+| 1 | Text-to-SQL: hỏi dữ liệu bằng tiếng Việt | Quản lý, nhân viên kinh doanh không biết SQL, phải chờ IT trích xuất số liệu | LLM sinh truy vấn, tự sửa lỗi, chặn lệnh nguy hiểm, tự vẽ biểu đồ, đánh giá độ chính xác | ★★★★★ |
+| 2 | Phân tích rủi ro hợp đồng | Doanh nghiệp nhỏ, freelancer ký hợp đồng không có luật sư | Đọc PDF/DOCX, tách điều khoản, chấm rủi ro, so sánh phiên bản, RAG trên văn bản luật | ★★★★★ |
+| 3 | Tự động nhập hóa đơn | Kế toán nhập tay hàng trăm hóa đơn mỗi tháng | OCR, bóc tách dữ liệu có cấu trúc, kiểm tra hợp lệ, màn hình duyệt lại | ★★★★☆ |
+| 4 | Phân loại ticket hỗ trợ khách hàng | Đội CSKH quá tải, ticket chuyển sai bộ phận | Phân loại, mức ưu tiên, RAG soạn câu trả lời, cảnh báo trễ hạn | ★★★★☆ |
+| 5 | Dự báo tồn kho cửa hàng nhỏ | Chủ shop nhập hàng theo cảm tính | Dự báo chuỗi thời gian, phát hiện bất thường, LLM giải thích | ★★★★☆ |
+| 6 | Lọc CV theo mô tả công việc | HR đọc thủ công hàng trăm CV | Đọc CV, so khớp embedding, chấm điểm có giải thích | ★★★☆☆ |
+| 7 | Biên bản họp từ ghi âm | Không ai muốn ghi biên bản, việc sau họp bị quên | Speech-to-text, nhận diện người nói, tóm tắt | ★★★☆☆ |
+| 8 | Theo dõi đánh giá sản phẩm TMĐT | Shop không đọc xuể review | Phân tích cảm xúc theo khía cạnh, dashboard xu hướng | ★★★☆☆ |
+| 9 | Tạo câu hỏi ôn tập từ tài liệu | Nhân viên mới học tài liệu nội bộ, nhanh quên | Sinh câu hỏi, lặp lại ngắt quãng, chấm tự luận | ★★★☆☆ |
+| 10 | Quản lý chi tiêu từ sao kê | Cá nhân không biết tiền tiêu vào đâu | Phân loại giao dịch, phát hiện bất thường | ★★☆☆☆ |
+
+Các đề tài 6–10 bị loại vì phổ biến, khó lấy dữ liệu, hoặc chưa đủ độ sâu kỹ thuật.
+
+## Shortlist
+
+### 1. Text-to-SQL — hỏi dữ liệu kinh doanh bằng tiếng Việt
+
+- **Điểm mạnh**: demo trực quan (câu hỏi → biểu đồ); nhiều thử thách kỹ thuật thật (chọn đúng bảng trong database lớn, vòng tự sửa lỗi truy vấn, bảo mật chỉ cho đọc, đo độ chính xác bằng bộ câu hỏi mẫu); có sẵn database mẫu miễn phí để phát triển.
+- **Hướng khác biệt**: hỗ trợ cả SQL và MongoDB, tận dụng kinh nghiệm sẵn có về MongoDB và agent gọi tool.
+- **Rủi ro**: độ chính xác với câu hỏi tiếng Việt phức tạp; cần bộ câu hỏi đánh giá tự xây.
+
+### 2. Phân tích rủi ro hợp đồng
+
+- **Điểm mạnh**: ý nghĩa thực tế cao với doanh nghiệp Việt Nam, ít người làm.
+- **Rủi ro**: phải tự xây bộ dữ liệu đánh giá; kết quả pháp lý chỉ mang tính tham khảo.
+
+## Bước tiếp theo
+
+- Nghiên cứu các sản phẩm tương tự trên thị trường để tìm điểm khác biệt.
+- Chốt đề tài, ghi vào `docs/decisions.md`.
+- Vẽ mindmap top-down cho đề tài đã chốt.
