@@ -1,0 +1,7 @@
+# Chuẩn hóa xuống dòng LF, tránh diff rác giữa Windows và Linux
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.xmind binary
+*.pdf binary
