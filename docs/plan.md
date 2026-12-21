@@ -274,7 +274,7 @@ Trạng thái: ✅ xong · 🔄 đang làm · ⏳ chưa bắt đầu.
 
 | Ngày | Issue | Trạng thái | Ghi chú |
 |---|---|---|---|
-| 1 | #1 | 🔄 | Tài liệu và quy trình Git xong (PR #13, #16–#20); nhóm đã đồng ý; chờ ảnh mindmap và ý kiến mentor |
+| 1 | #1 | 🔄 | Tài liệu và quy trình Git xong (PR #13, #16–#21); nhóm đã đồng ý; có ảnh mindmap; còn gửi mentor câu Q1, Q3 |
 | 2 | #2 | ⏳ | |
 | 3 | #3 | ⏳ | |
 | 4 | #4 | ⏳ | |
