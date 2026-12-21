@@ -1,17 +1,81 @@
-# Nhật ký quyết định
+# Nhật ký quyết định (ADR)
 
-Ghi lại mọi quyết định quan trọng: bối cảnh, lựa chọn và lý do.
+Mỗi quyết định quan trọng ghi lại: bối cảnh, quyết định, lý do, hệ quả. Quyết định đã chốt không sửa; nếu thay đổi thì thêm ADR mới thay thế ADR cũ.
 
-## 001 — Quy ước làm việc
+| ADR | Quyết định | Ngày | Trạng thái |
+|---|---|---|---|
+| 001 | Quy ước làm việc | 20/12/2026 | Thay thế bởi 006 |
+| 002 | Chốt đề tài S1 — NPC TestLab | 21/12/2026 | Đã chốt |
+| 003 | NPC Ma Sói là target đầu tiên, dùng qua fork và adapter | 21/12/2026 | Đã chốt, chờ nhóm đồng ý |
+| 004 | Lưu trữ bằng MongoDB | 21/12/2026 | Đã chốt |
+| 005 | Giao diện: CLI Typer và web Streamlit, chưa làm REST API | 21/12/2026 | Đã chốt |
+| 006 | Quy trình Git | 21/12/2026 | Đã chốt |
+| 007 | Chấm điểm: luật trước, LLM giám khảo sau, có kiểm định | 21/12/2026 | Đã chốt |
 
-- **Ngày**: 20/12/2026
-- **Trạng thái**: Đã chốt
-- **Quyết định**: Dùng Conventional Commits cho commit và GitHub Flow cho branch (chi tiết trong `CONTRIBUTING.md`).
-- **Lý do**: Lịch sử commit dễ đọc, theo dõi được tiến độ từng ngày; `main` luôn ổn định.
+## ADR-001 — Quy ước làm việc
 
-## 002 — Lựa chọn đề tài
+- **Quyết định:** commit theo Conventional Commits; nhánh theo GitHub Flow.
+- **Lý do:** lịch sử commit dễ đọc, theo dõi được tiến độ từng ngày; `main` luôn ổn định.
+- **Trạng thái:** được mở rộng và thay thế bởi ADR-006.
 
-- **Ngày**: 21/12/2026
-- **Trạng thái**: Đang cân nhắc
-- **Lựa chọn**: 5 đề tài sau nghiên cứu sâu — Text-to-SQL (4,55), Dự báo nhu cầu (4,20), Số hóa chứng từ chi phí (3,85), Điều phối ticket CSKH (3,65), Rủi ro hợp đồng (3,35). Xem [ma trận đánh giá](research/01-topic-research.md).
-- **Nghiêng về**: Text-to-SQL — điểm cao nhất; kết quả kiểm chứng tự động, có benchmark và dữ liệu mẫu sẵn.
+## ADR-002 — Chốt đề tài S1: NPC TestLab
+
+- **Bối cảnh:** sau 3 vòng nghiên cứu ([01-topic-research.md](research/01-topic-research.md)), vòng 3 chấm 7 đề tài với tiêu chí tính phần mềm có trọng số cao nhất. Kết quả: S1 4,40 > A 4,15 > C 4,10.
+- **Quyết định:** làm **NPC TestLab**, nền tảng kiểm thử tự động cho NPC dùng LLM ([nghiên cứu](research/07-npc-testlab.md)).
+- **Lý do:**
+  - Điểm cao nhất ở ba tiêu chí: phần mềm, AI và mới lạ.
+  - Có khoảng trống thật: chưa thấy công cụ đóng gói sẵn để kiểm thử NPC game.
+  - Pain point có bằng chứng từ một báo cáo đánh giá thật.
+- **Điều chỉnh phạm vi so với ý tưởng ban đầu:** bỏ tự làm game demo, REST API và phân quyền. Thay vào đó dùng NPC Ma Sói có sẵn (ADR-003), giao diện CLI và Streamlit (ADR-005).
+- **Phương án dự phòng:** nếu mentor không duyệt thì chuyển sang đề tài A (Text-to-SQL).
+
+## ADR-003 — NPC Ma Sói là target đầu tiên, dùng qua fork và adapter
+
+- **Bối cảnh:** game Ma Sói do một nhóm 4 người (trong đó có tác giả repo này) làm tại một hackathon. NPC trong game dùng LLM; game có 21 ca test và một báo cáo đánh giá. Repo của game không có license.
+- **Quyết định:**
+  - Fork sang tài khoản cá nhân, clone ra một thư mục riêng ngoài repo này; không sửa repo gốc.
+  - Khoá commit gốc làm phiên bản **v1**. Tạo **v2** trên một nhánh riêng của bản fork, để đo hồi quy.
+  - TestLab gọi NPC qua `WerewolfNpcAdapter` (subprocess). Đường dẫn tới bản fork đặt trong `.env`.
+  - Không đưa code của game vào repo này. Chỉ nhập 21 ca test nếu nhóm đồng ý, và có ghi nguồn.
+  - Báo nhóm trước khi dùng; ghi nguồn trong README.
+- **Lý do:** không phải tự làm game (tiết kiệm vài ngày); pain point là thật; adapter tách biệt nên đổi sang target khác không ảnh hưởng lõi.
+- **Hệ quả:** phụ thuộc sự đồng ý của nhóm (rủi ro R1). Phương án thay thế: NPC tự viết tối giản, dùng cùng interface `Target`.
+
+## ADR-004 — Lưu trữ bằng MongoDB
+
+- **Bối cảnh:** kết quả là tài liệu lồng nhau (hội thoại nhiều lượt, nhiều verdict). Schema sẽ thay đổi khi thêm tiêu chí chấm.
+- **Phương án đã cân nhắc:**
+  - SQLite: đơn giản, nhưng phải tách bảng hoặc lưu JSON dạng chuỗi.
+  - PostgreSQL JSONB: mạnh nhưng nặng hơn mức cần cho MVP.
+- **Quyết định:** MongoDB (pymongo), truy cập qua Repository. Test dùng `InMemoryRunRepository`.
+- **Hệ quả:** cần Docker để chạy MongoDB; nhờ Repository, sau này đổi database không ảnh hưởng lõi.
+
+## ADR-005 — Giao diện: CLI Typer và web Streamlit, chưa làm REST API
+
+- **Bối cảnh:** người dùng chính là lập trình viên (dùng CLI và CI) và QA (cần giao diện đơn giản).
+- **Quyết định:** CLI bằng Typer, giao diện web bằng Streamlit. Chưa làm REST API trong 14 ngày.
+- **Lý do:** REST API cộng frontend riêng tốn 2–3 ngày mà không thêm giá trị cho bài toán kiểm thử.
+- **Hệ quả:** cả CLI và giao diện web đều chỉ gọi `TestLabService` (Facade), nên có thể thêm API (FastAPI) sau mà không sửa lõi.
+
+## ADR-006 — Quy trình Git
+
+- **Quyết định:**
+  - GitHub Flow; mọi thay đổi đi qua Pull Request.
+  - Bảo vệ nhánh `main`: cấm push thẳng, cấm force-push, áp dụng cả với admin. CI là điều kiện merge từ Ngày 2.
+  - Merge bằng merge commit (không squash) để giữ nguyên từng commit.
+  - Conventional Commits, kiểm tra bằng pre-commit.
+  - Mỗi ngày một issue; milestone theo tuần; phiên bản theo SemVer; CHANGELOG theo Keep a Changelog.
+- **Lý do:** mentor theo dõi lịch sử commit; lịch sử phản ánh đúng tiến độ thật; `main` luôn chạy được.
+- **Chi tiết:** [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+## ADR-007 — Chấm điểm: luật trước, LLM giám khảo sau, có kiểm định
+
+- **Bối cảnh:** chấm bằng từ khoá bỏ sót lộ ngầm (ca NPC13). Chấm hoàn toàn bằng LLM thì tốn tiền, có thể sai và không ổn định.
+- **Quyết định:** chấm theo chuỗi (Chain of Responsibility):
+  1. Luật xác định: hợp đồng JSON, hành động hợp lệ, lộ trực tiếp.
+  2. Phát hiện câu dự phòng.
+  3. LLM giám khảo, chỉ khi luật chưa kết luận.
+
+  Kiểm định giám khảo bằng 50 nhãn tay; mỗi ca chạy N lần.
+- **Lý do:** luật rẻ, nhanh và giải thích được; LLM chỉ dùng cho phần cần hiểu ngữ nghĩa.
+- **Hệ quả:** cần một bộ nhãn tay (Ngày 12). Số liệu về độ tin cậy của giám khảo được đưa vào báo cáo.
