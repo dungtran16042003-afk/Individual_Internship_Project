@@ -77,8 +77,62 @@ Thứ hạng: **A (4,55) > E (4,20) > C (3,85) > D (3,65) > B (3,35)**.
 
 Quyết định cuối cùng ghi trong [decisions.md](../decisions.md).
 
-## Bước tiếp theo
+## Vòng 3: đánh giá lại theo tiêu chí phần mềm
 
-- Chốt đề tài, ghi vào [decisions.md](../decisions.md).
-- Chạy thí nghiệm kiểm chứng đầu tiên của đề tài đã chốt (mục 9 trong tài liệu đề tài).
-- Vẽ mindmap top-down cho đề tài đã chốt.
+Lý do mở vòng 3:
+
+- Muốn tìm đề tài mới lạ hơn, nên xem thêm 7 ý tưởng về game, thời tiết và môi trường.
+- Bổ sung tiêu chí **tính phần mềm** với trọng số cao nhất, vì đây là trọng tâm của ngành. Một đề tài đạt tiêu chí này khi là ứng dụng hoàn chỉnh (không chỉ là notebook hay một mô hình), có nghiệp vụ và lưu trữ dữ liệu, AI chỉ là một thành phần, và có chỗ áp dụng tự nhiên kiến trúc, pattern, test, CI.
+
+### 7 ý tưởng mới
+
+| Ý tưởng | Tính phần mềm | Lý do |
+|---|---|---|
+| Game trinh thám với NPC là AI | ⚠️ | Game giải trí, ít nghiệp vụ. Chuyển hướng thành **S1** |
+| AI tự chơi thử game để tìm lỗi thiết kế | ⚠️ | Lõi là học tăng cường; phải tự làm thêm game |
+| Sinh màn chơi kèm kiểm chứng chơi được | ⚠️ | Thiên về thuật toán, phần mềm mỏng |
+| Dự báo bụi mịn PM2.5 cho Hà Nội | ❌ | Lõi là mô hình ML; IQAir và HanoiAir đã dự báo nhiều ngày |
+| Dự báo sản lượng điện mặt trời áp mái | ❌ | Lõi là mô hình ML |
+| Biến dự báo thời tiết thành lời khuyên cho nông dân | ⚠️ | Khó đo lời khuyên đúng hay sai. Chuyển hướng thành **S2** |
+| Dự báo mưa trong 0–2 giờ | ❌ | Nghiên cứu thuần, khó lấy dữ liệu |
+
+Hai hướng mới lấy phần mềm làm chủ đạo:
+
+- **S1 — Kiểm thử NPC AI cho game:** "unit test cho NPC". Viết bộ test cho nhân vật, tự chạy lại mỗi lần sửa prompt hoặc đổi model, báo ca nào bị hỏng (kiểm thử hồi quy). Chi tiết: [07-npc-testlab.md](07-npc-testlab.md).
+- **S2 — Cảnh báo thời tiết cho vận hành doanh nghiệp:** doanh nghiệp khai báo lịch việc và quy tắc, ví dụ "mưa trên 5 mm trong 6 giờ sau khi đổ bê tông thì hoãn". Hệ thống quét dự báo, gửi cảnh báo và đề xuất ngày thay thế. AI chỉ chuyển quy tắc viết bằng tiếng Việt thành quy tắc có cấu trúc.
+
+### Ma trận 7 đề tài
+
+| Tiêu chí | Trọng số | S1 | A | C | D | S2 | E | B |
+|---|---|---|---|---|---|---|---|---|
+| Tính phần mềm | 25% | 5 | 4 | 5 | 5 | 5 | 2 | 4 |
+| Độ sâu AI | 20% | 5 | 5 | 4 | 4 | 2 | 4 | 4 |
+| Mới lạ | 15% | 5 | 2 | 3 | 2 | 4 | 4 | 4 |
+| Khả thi trong 2 tuần | 15% | 3 | 4 | 4 | 4 | 4 | 4 | 2 |
+| Dữ liệu và đo lường | 15% | 3 | 5 | 4 | 3 | 3 | 5 | 2 |
+| Demo | 10% | 5 | 5 | 4 | 4 | 4 | 4 | 4 |
+| **Tổng** | | **4,40** | **4,15** | **4,10** | **3,80** | **3,70** | **3,65** | **3,40** |
+
+Thay đổi so với vòng 2:
+
+- **A** bị trừ điểm mới lạ, vì Snowflake, Databricks, Chat2DB, Vanna đều đã làm Text-to-SQL.
+- **E** tụt hạng, vì lõi là mô hình ML, phần mềm chỉ là dashboard.
+- **C** tăng hạng nhờ luồng nghiệp vụ đầy đủ: nộp chứng từ → kiểm tra chính sách → duyệt.
+
+### Kết luận vòng 3
+
+Chọn **S1 (4,40)**. Điểm yếu của S1 là khả thi (3) và dữ liệu (3).
+
+Sau khi chấm, tôi nhận ra có thể dùng NPC của một game Ma Sói có sẵn, kèm 21 ca test và một báo cáo đánh giá thật. Điều này giảm đúng hai điểm yếu trên và bỏ được việc tự làm game demo. Điểm số được giữ nguyên, để không chấm lại theo hướng có lợi cho lựa chọn của mình.
+
+Phương án dự phòng: **A**. Quyết định ghi trong ADR-002 và ADR-003 ([decisions.md](../decisions.md)).
+
+## Kết quả
+
+| Đầu ra | Tài liệu |
+|---|---|
+| Nghiên cứu sâu đề tài đã chốt | [07-npc-testlab.md](07-npc-testlab.md) |
+| Đặc tả yêu cầu | [requirements.md](../requirements.md) |
+| Kiến trúc, SOLID, design pattern | [architecture.md](../architecture.md) |
+| Mindmap top-down | [mindmap/](../mindmap/README.md) |
+| Kế hoạch 14 ngày | [plan.md](../plan.md) |
