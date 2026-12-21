@@ -7,5 +7,15 @@ Mọi thay đổi đáng chú ý của dự án được ghi tại đây.
 
 ### Added
 
-- Quy trình Git: GitHub Flow, mẫu Pull Request và issue, mẫu commit message, cấu hình pre-commit.
-- Nghiên cứu chọn đề tài qua nhiều vòng (`docs/research/`).
+- Quy trình Git: GitHub Flow, mẫu Pull Request và issue, mẫu commit message, cấu hình pre-commit, bảo vệ nhánh `main`.
+- Nghiên cứu chọn đề tài qua 3 vòng; nghiên cứu sâu đề tài đã chốt, NPC TestLab (`docs/research/`).
+- Đặc tả yêu cầu, kiến trúc (Clean Architecture, SOLID, 10 design pattern), mindmap top-down, kế hoạch 14 ngày.
+- Nhật ký quyết định ADR-001 → ADR-007.
+
+### Changed
+
+- Viết lại README cho NPC TestLab.
+
+### Removed
+
+- `docs/engineering.md`: thiết kế cho đề tài Text-to-SQL, thay bằng `docs/architecture.md`.
