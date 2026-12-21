@@ -37,10 +37,10 @@ Mỗi quyết định quan trọng ghi lại: bối cảnh, quyết định, lý
   - Fork sang tài khoản cá nhân, clone ra một thư mục riêng ngoài repo này; không sửa repo gốc.
   - Khoá commit gốc làm phiên bản **v1**. Tạo **v2** trên một nhánh riêng của bản fork, để đo hồi quy.
   - TestLab gọi NPC qua `WerewolfNpcAdapter` (subprocess). Đường dẫn tới bản fork đặt trong `.env`.
-  - Không đưa code của game vào repo này. Chỉ nhập 21 ca test nếu nhóm đồng ý, và có ghi nguồn.
+  - Không đưa code của game vào repo này. Được nhập 21 ca test (nhóm đã đồng ý), có ghi nguồn.
   - Báo nhóm trước khi dùng; ghi nguồn trong README.
 - **Lý do:** không phải tự làm game (tiết kiệm vài ngày); pain point là thật; adapter tách biệt nên đổi sang target khác không ảnh hưởng lõi.
-- **Hệ quả:** nhóm đã đồng ý cho dùng game qua bản fork (21/12/2026), rủi ro R1 đã xử lý; việc nhập 21 ca test cần xác nhận riêng. Phương án thay thế vẫn giữ: NPC tự viết tối giản, dùng cùng interface `Target`.
+- **Hệ quả:** nhóm đã đồng ý toàn quyền (21/12/2026): dùng game qua bản fork và nhập 21 ca test; rủi ro R1 đã xử lý. Phương án thay thế vẫn giữ: NPC tự viết tối giản, dùng cùng interface `Target`.
 
 ## ADR-004 — Lưu trữ bằng MongoDB
 
