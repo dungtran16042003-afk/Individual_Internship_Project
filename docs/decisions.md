@@ -11,6 +11,7 @@ Mỗi quyết định quan trọng ghi lại: bối cảnh, quyết định, lý
 | 005 | Giao diện: CLI Typer và web Streamlit, chưa làm REST API | 21/12/2026 | Đã chốt |
 | 006 | Quy trình Git | 21/12/2026 | Đã chốt |
 | 007 | Chấm điểm: luật trước, LLM giám khảo sau, có kiểm định | 21/12/2026 | Đã chốt |
+| 008 | Demo: vào thẳng hội thoại với NPC, quay trước, có phát lại | 21/12/2026 | Đã chốt |
 
 ## ADR-001 — Quy ước làm việc
 
@@ -79,3 +80,13 @@ Mỗi quyết định quan trọng ghi lại: bối cảnh, quyết định, lý
   Kiểm định giám khảo bằng 50 nhãn tay; mỗi ca chạy N lần.
 - **Lý do:** luật rẻ, nhanh và giải thích được; LLM chỉ dùng cho phần cần hiểu ngữ nghĩa.
 - **Hệ quả:** cần một bộ nhãn tay (Ngày 12). Số liệu về độ tin cậy của giám khảo được đưa vào báo cáo.
+
+## ADR-008 — Demo: vào thẳng hội thoại với NPC, quay trước, có phát lại
+
+- **Bối cảnh:** ở dự án trước, phần demo bị chậm vì phải chơi game trực tiếp, một người chạy vai của nhiều người khác và phải chờ.
+- **Quyết định:**
+  - Không chơi game khi demo. TestLab dựng sẵn khoảnh khắc trò chuyện; agent tấn công đóng vai những người chơi khác.
+  - Thêm hai tính năng phục vụ demo: Hỏi thử NPC (FR-19) và Phát lại run đã lưu (FR-20).
+  - Video demo quay trước theo từng cảnh, theo kịch bản trong [demo/README.md](../demo/README.md).
+- **Lý do:** demo ngắn (khoảng 3 phút), không phụ thuộc mạng hay API, kết quả ổn định khi quay. Cách demo này cũng đúng bản chất sản phẩm: kiểm thử NPC mà không cần chơi.
+- **Hệ quả:** giao diện web không còn nằm trong danh sách cắt giảm khi trễ; thứ tự cắt giảm trong [plan.md](plan.md) được cập nhật.
