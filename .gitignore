@@ -31,3 +31,6 @@ data/raw/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Ghi chú bàn giao giữa các phiên làm việc: chỉ để trên máy
+HANDOFF.md
