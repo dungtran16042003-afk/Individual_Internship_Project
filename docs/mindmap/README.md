@@ -2,7 +2,8 @@
 
 Đi từ mục tiêu xuống chi tiết: vấn đề → người dùng → tính năng → kiến trúc → kỹ thuật → đo lường → kế hoạch → demo → rủi ro.
 
-- **File XMind:** [npc-testlab.xmind](npc-testlab.xmind). Mở bằng XMind để chỉnh sửa; xuất ảnh thành `npc-testlab.png` trong thư mục này.
+- **File XMind:** [npc-testlab.xmind](npc-testlab.xmind). Mở bằng XMind để chỉnh sửa.
+- **Ảnh:** [npc-testlab.png](npc-testlab.png), vẽ từ bản Mermaid bên dưới. Chỉnh trong XMind thì xuất ảnh đè lên file này.
 - **Bản xem nhanh** (Mermaid, GitHub tự vẽ):
 
 ```mermaid

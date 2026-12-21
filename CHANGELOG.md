@@ -12,6 +12,7 @@ Mọi thay đổi đáng chú ý của dự án được ghi tại đây.
 - Đặc tả yêu cầu, kiến trúc (Clean Architecture, SOLID, 10 design pattern), mindmap top-down, kế hoạch 14 ngày.
 - Nhật ký quyết định ADR-001 → ADR-008.
 - Thiết kế demo (`demo/`): kịch bản từng cảnh, dàn ý slide, kế hoạch quay video; yêu cầu Hỏi thử NPC và Phát lại run (FR-19, FR-20).
+- Ảnh mindmap `docs/mindmap/npc-testlab.png`.
 
 ### Changed
 
