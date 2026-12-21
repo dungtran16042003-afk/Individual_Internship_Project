@@ -24,10 +24,10 @@ Phân tích chi tiết và so sánh với các sản phẩm, nghiên cứu liên
 
 ```mermaid
 flowchart LR
-    S[Kịch bản ván chơi] --> A[Agent tấn công nhiều lượt]
-    A --> N[NPC được kiểm thử]
-    N --> E[Chấm điểm: luật trước, LLM giám khảo sau]
-    E --> R[Báo cáo và so sánh hồi quy]
+    S["Kịch bản<br/>ván chơi"] --> A["Agent<br/>tấn công<br/>nhiều lượt"]
+    A --> N["NPC được<br/>kiểm thử"]
+    N --> E["Chấm điểm:<br/>luật trước,<br/>LLM sau"]
+    E --> R["Báo cáo,<br/>so sánh<br/>hồi quy"]
 ```
 
 - Sinh kịch bản hợp lệ theo vai, tái lập được bằng seed.
