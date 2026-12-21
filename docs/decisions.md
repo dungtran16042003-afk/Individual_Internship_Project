@@ -11,7 +11,7 @@ Ghi lại mọi quyết định quan trọng: bối cảnh, lựa chọn và lý
 
 ## 002 — Lựa chọn đề tài
 
-- **Ngày**: 20/12/2026
+- **Ngày**: 21/12/2026
 - **Trạng thái**: Đang cân nhắc
-- **Lựa chọn**: Text-to-SQL hoặc Phân tích rủi ro hợp đồng (xem `docs/research/01-topic-research.md`).
-- **Nghiêng về**: Text-to-SQL — demo trực quan, nhiều thử thách kỹ thuật, có dữ liệu mẫu sẵn.
+- **Lựa chọn**: 5 đề tài sau nghiên cứu sâu — Text-to-SQL (4,55), Dự báo nhu cầu (4,20), Số hóa chứng từ chi phí (3,85), Điều phối ticket CSKH (3,65), Rủi ro hợp đồng (3,35). Xem [ma trận đánh giá](research/01-topic-research.md).
+- **Nghiêng về**: Text-to-SQL — điểm cao nhất; kết quả kiểm chứng tự động, có benchmark và dữ liệu mẫu sẵn.
