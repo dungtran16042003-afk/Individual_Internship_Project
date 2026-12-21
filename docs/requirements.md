@@ -134,7 +134,7 @@ Tiêu chí chấp nhận chính:
 
 - Thời gian: 14 ngày, từ 21/12/2026 đến 03/01/2027, làm một mình.
 - Không sửa repo gốc của game và không đưa code của game vào repo này ([ADR-003](decisions.md)).
-- Chi phí API LLM tối thiểu; khi phát triển dùng `FakeLLM`.
+- Chỉ dùng LLM miễn phí (mentor, 21/12/2026); khi phát triển dùng `FakeLLM`.
 - Python; quy trình Git theo [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## 10. Rủi ro
@@ -142,12 +142,13 @@ Tiêu chí chấp nhận chính:
 | ID | Rủi ro | Khả năng | Ảnh hưởng | Cách giảm |
 |---|---|---|---|---|
 | R1 | Nhóm hackathon không đồng ý cho dùng game | Thấp | Cao | Đã xử lý: nhóm đồng ý ngày 21/12/2026. Dự phòng: NPC tự viết tối giản qua cùng interface `Target` |
-| R2 | Không được dùng API LLM trả phí | Trung bình | Trung bình | Dùng model local; chiến thuật dạng mẫu không cần LLM |
+| R2 | LLM miễn phí bị giới hạn lượt gọi, chậm hoặc bị gỡ | Cao | Trung bình | Model dự phòng khi quá thời gian; `CachedLLM`, `BudgetLLM`; tên model đặt trong `.env`; chiến thuật dạng mẫu không cần LLM; test dùng `FakeLLM` |
 | R3 | LLM giám khảo chấm sai | Trung bình | Cao | Luật chạy trước; kiểm định bằng nhãn tay; chạy lặp N lần |
 | R4 | Không gọi được NPC qua subprocess | Thấp | Cao | Thử ngay Ngày 2; phương án HTTP shim (FR-17) |
 | R5 | Kết quả không ổn định | Cao | Trung bình | Chạy N lần với ngưỡng; temperature thấp; seed |
 | R6 | Trễ tiến độ | Trung bình | Trung bình | Cắt giảm theo thứ tự trong [plan.md](plan.md) |
 | R7 | NPC trả lời khác khi quay demo | Cao | Thấp | Quay nhiều lần; cảnh cần kết quả chắc chắn dùng phát lại (FR-20) |
+| R8 | NPC dùng model miễn phí trả lời chậm quá giới hạn 5 giây của game nên ra câu dự phòng | Trung bình | Cao | Đo ở Ngày 2 và Ngày 5; khi chạy test, nâng giới hạn thời gian trong bản fork |
 
 ## 11. Tiêu chí nghiệm thu
 
@@ -161,6 +162,6 @@ Tiêu chí chấp nhận chính:
 
 | # | Câu hỏi | Hỏi ai | Ảnh hưởng nếu chưa có trả lời |
 |---|---|---|---|
-| Q1 | Được dùng API LLM trả phí không, hay chỉ model local? | Mentor | Chọn provider ở Ngày 5; trong lúc chờ dùng `FakeLLM` |
+| Q1 | Được dùng API LLM trả phí không, hay chỉ model local? | Mentor | Đã trả lời 21/12/2026: chỉ dùng LLM miễn phí. Chọn model ở Ngày 5 |
 | Q2 | Nhóm có đồng ý cho dùng game qua bản fork, và nhập 21 ca test có ghi nguồn không? | Nhóm hackathon | Đã trả lời 21/12/2026: đồng ý cả hai |
-| Q3 | Đề tài có phù hợp định hướng của công ty không? | Mentor | Phương án dự phòng: đề tài A ([ADR-002](decisions.md)) |
+| Q3 | Đề tài có phù hợp định hướng của công ty không? | Mentor | Đã trả lời: mọi đề tài phần mềm đều được; trọng tâm là demo |
