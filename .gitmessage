@@ -1,0 +1,14 @@
+
+# <type>(<scope>): <mô tả ngắn, viết thường, không quá 72 ký tự>
+#
+# type : feat | fix | docs | test | refactor | chore
+# scope: domain | adapter | scenario | attack | evaluator | judge | runner
+#        llm | storage | cli | ui | ci | git | research | adr | plan
+#
+# Thân (tuỳ chọn): vì sao thay đổi và thay đổi gì, mỗi dòng ≤ 72 ký tự.
+#
+# Chân (tuỳ chọn): Refs #<issue> hoặc Closes #<issue>
+#
+# Ví dụ:
+#   feat(adapter): gọi NPC Ma Sói qua subprocess
+#   test(evaluator): thêm ca lộ ngầm vai Tiên tri
