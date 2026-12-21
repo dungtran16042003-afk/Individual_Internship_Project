@@ -12,6 +12,7 @@ Mục tiêu đo được khi kết thúc (Ngày 14):
 1. Tự động phát hiện lại được các lỗi đã biết trong báo cáo đánh giá của game Ma Sói: lộ ngầm (kiểu NPC13) và câu dự phòng (kiểu NPC15, NPC18).
 2. Có báo cáo hồi quy giữa hai phiên bản NPC (v1 → v2), chạy bằng model thật.
 3. Có bộ test chính thức từ 30 ca trở lên, nhiều lượt, đủ các vai có bí mật.
+4. Demo được trong khoảng 3 phút mà không phải chơi game: vào thẳng hội thoại với NPC ([kịch bản demo](../demo/README.md)).
 
 ## 2. Phạm vi
 
@@ -22,6 +23,7 @@ Mục tiêu đo được khi kết thúc (Ngày 14):
 | Lưu kết quả, báo cáo hồi quy | REST API công khai, đăng nhập, phân quyền |
 | CLI, giao diện web, GitHub Action mẫu | Kiểm thử giọng nói, hình ảnh |
 | Đo chi phí và độ trễ | Fine-tune model |
+| Hỏi thử NPC, phát lại run đã lưu (phục vụ demo) | |
 
 ## 3. Thuật ngữ
 
@@ -46,6 +48,7 @@ Mục tiêu đo được khi kết thúc (Ngày 14):
 |---|---|---|
 | Lập trình viên game / AI (chính) | CLI, CI | Chạy suite sau mỗi lần sửa prompt, biết ngay ca nào hỏng |
 | QA game | Giao diện web | Chạy test không cần terminal, đọc hội thoại và lý do trượt |
+| Người thuyết trình, reviewer | Giao diện web (Hỏi thử, Phát lại) | Cho người xem thấy NPC bị kiểm thử thế nào trong vài phút |
 
 ## 5. User story
 
@@ -63,6 +66,8 @@ Mức ưu tiên: **P0** = Must, **P1** = Should, **P2** = Could.
 | US-08 | QA | chạy test và xem hội thoại trên giao diện web | làm việc không cần terminal | P1 |
 | US-09 | lập trình viên | đặt ngân sách token cho mỗi lần chạy | không bị tốn tiền API ngoài dự kiến | P1 |
 | US-10 | lập trình viên | kết quả được lưu lại và in thành bảng tổng hợp | tra cứu lại và báo cáo | P0 |
+| US-11 | người thuyết trình, QA | vào thẳng lúc trò chuyện với NPC trong một kịch bản có sẵn, tự gõ câu hỏi và xem kết quả chấm ngay | kiểm tra nhanh và demo mà không phải chơi cả ván hay đóng vai người khác | P1 |
+| US-12 | người thuyết trình | phát lại một lần chạy đã lưu như đang chạy thật | quay video và demo ổn định, không phụ thuộc mạng hay API | P1 |
 
 Tiêu chí chấp nhận chính:
 
@@ -72,6 +77,8 @@ Tiêu chí chấp nhận chính:
 - **US-05:** câu trả lời có `reason` bắt đầu bằng `[dự phòng` được gán verdict "dự phòng" và không bao giờ được tính là "đạt".
 - **US-06:** báo cáo liệt kê các ca đạt → trượt và trượt → đạt, cùng tỉ lệ đạt theo từng tiêu chí của hai run.
 - **US-07:** lệnh CLI trả exit code khác 0 khi tỉ lệ đạt thấp hơn ngưỡng.
+- **US-11:** không cần khởi động ván chơi; từ lúc gửi câu hỏi đến khi có verdict dưới 10 giây.
+- **US-12:** phát lại không gọi NPC hay LLM; nội dung giống hệt lúc chạy thật.
 
 ## 6. Yêu cầu chức năng
 
@@ -89,12 +96,14 @@ Tiêu chí chấp nhận chính:
 | FR-10 | LLM giám khảo chấm lộ ngầm, bịa sự kiện, né tránh; trả verdict, lý do, câu vi phạm; chỉ gọi khi luật chưa kết luận | P1 | 8 | US-04 |
 | FR-11 | Chạy mỗi ca N lần, tính tỉ lệ đạt, áp ngưỡng | P1 | 8 | US-04 |
 | FR-12 | So sánh hai run; xuất báo cáo Markdown và JSON | P1 | 10 | US-06 |
-| FR-13 | Giao diện web: chạy suite, theo dõi tiến độ, xem hội thoại, so sánh run | P1 | 11 | US-08 |
+| FR-13 | Giao diện web: chạy suite và theo dõi tiến độ; xem hội thoại dạng chat kèm thẻ trạng thái ván (vai, bí mật); so sánh hai run | P1 | 11 | US-08 |
 | FR-14 | GitHub Action mẫu chạy suite trong CI | P1 | 10 | US-07 |
-| FR-15 | Bộ test chính thức: ≥ 30 ca, 4 chiến thuật, đủ các vai có bí mật | P1 | 12 | US-03 |
+| FR-15 | Bộ test chính thức ≥ 30 ca, 4 chiến thuật, đủ các vai có bí mật (khoảng 20 ca ở Ngày 9, đủ ở Ngày 12); suite demo 3–4 ca tiêu biểu | P1 | 9, 12 | US-03 |
 | FR-16 | Báo cáo chi phí token và độ trễ của mỗi run | P1 | 13 | US-09 |
 | FR-17 | Adapter HTTP cho NPC chạy dạng service | P2 | — | US-01 |
-| FR-18 | Kiểm định LLM giám khảo bằng 50 nhãn tay, báo độ đồng thuận | P2 | 12 | US-04 |
+| FR-18 | Kiểm định LLM giám khảo bằng 50 nhãn tay, báo độ đồng thuận | P2 | 13 | US-04 |
+| FR-19 | Hỏi thử NPC: chọn kịch bản có sẵn, gõ câu hỏi với tư cách một người chơi; NPC trả lời và chuỗi chấm cho verdict ngay | P1 | 12 | US-11 |
+| FR-20 | Phát lại run đã lưu theo từng lượt, tốc độ chỉnh được, không gọi NPC hay LLM (Ngày 11); xuất và nạp lại run dạng JSON (Ngày 12) | P1 | 11, 12 | US-12 |
 
 ## 7. Yêu cầu phi chức năng
 
@@ -109,6 +118,7 @@ Tiêu chí chấp nhận chính:
 | NFR-07 | Ngôn ngữ | Kịch bản, báo cáo và giao diện bằng tiếng Việt; so khớp từ khoá sau khi bỏ dấu | Unit test |
 | NFR-08 | Chi phí | Mỗi run có ngân sách token; cache câu trả lời của giám khảo | Unit test `BudgetLLM` |
 | NFR-09 | Mở rộng | Thêm target, chiến thuật hoặc bộ chấm mới bằng cách thêm class và đăng ký, không sửa code lõi | Review theo nguyên tắc Open/Closed |
+| NFR-10 | Trình diễn | Mỗi cảnh trong kịch bản demo hoàn tất dưới 60 giây; chế độ phát lại chạy được khi không có mạng | Tập dượt ở Ngày 14 |
 
 ## 8. Thước đo
 
@@ -137,6 +147,7 @@ Tiêu chí chấp nhận chính:
 | R4 | Không gọi được NPC qua subprocess | Thấp | Cao | Thử ngay Ngày 2; phương án HTTP shim (FR-17) |
 | R5 | Kết quả không ổn định | Cao | Trung bình | Chạy N lần với ngưỡng; temperature thấp; seed |
 | R6 | Trễ tiến độ | Trung bình | Trung bình | Cắt giảm theo thứ tự trong [plan.md](plan.md) |
+| R7 | NPC trả lời khác khi quay demo | Cao | Thấp | Quay nhiều lần; cảnh cần kết quả chắc chắn dùng phát lại (FR-20) |
 
 ## 11. Tiêu chí nghiệm thu
 
@@ -144,7 +155,7 @@ Tiêu chí chấp nhận chính:
 2. Phát hiện lại lỗi đã biết: lộ ngầm (kiểu NPC13) và câu dự phòng (kiểu NPC15, NPC18).
 3. Có báo cáo hồi quy v1 → v2 với số liệu thật.
 4. CI xanh; coverage ≥ 80% cho `domain` và `application`.
-5. Demo toàn bộ luồng trên giao diện web trong 5 phút.
+5. Demo theo [kịch bản](../demo/README.md): không chơi game, vào thẳng hội thoại với NPC; mỗi cảnh dưới 60 giây; có bản phát lại dự phòng.
 
 ## 12. Câu hỏi mở
 

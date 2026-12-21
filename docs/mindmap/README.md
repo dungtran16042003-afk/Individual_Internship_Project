@@ -1,6 +1,6 @@
 # Mindmap top-down
 
-Đi từ mục tiêu xuống chi tiết: vấn đề → người dùng → tính năng → kiến trúc → kỹ thuật → đo lường → kế hoạch → rủi ro.
+Đi từ mục tiêu xuống chi tiết: vấn đề → người dùng → tính năng → kiến trúc → kỹ thuật → đo lường → kế hoạch → demo → rủi ro.
 
 - **File XMind:** [npc-testlab.xmind](npc-testlab.xmind). Mở bằng XMind để chỉnh sửa; xuất ảnh thành `npc-testlab.png` trong thư mục này.
 - **Bản xem nhanh** (Mermaid, GitHub tự vẽ):
@@ -30,6 +30,7 @@ mindmap
         Báo cáo hồi quy
         Giao diện web
         GitHub Action mẫu
+        Hỏi thử NPC và phát lại
     Kiến trúc
       Domain
       Application
@@ -49,6 +50,12 @@ mindmap
     Kế hoạch 14 ngày
       Tuần 1 MVP v0.1.0
       Tuần 2 v1.0.0
+    Demo
+      Luật chơi 1–2 câu
+      Hỏi thử NPC
+      Chạy bộ test tự động
+      So sánh v1 và v2
+      Quay video từng cảnh
     Rủi ro
       Chi phí API
       Giám khảo chấm sai
@@ -61,3 +68,4 @@ mindmap
 | Tính năng, đo lường, rủi ro | [Đặc tả yêu cầu](../requirements.md) |
 | Kiến trúc, kỹ thuật phần mềm | [Kiến trúc](../architecture.md) |
 | Kế hoạch | [Kế hoạch 14 ngày](../plan.md) |
+| Demo | [Kịch bản demo](../../demo/README.md) |

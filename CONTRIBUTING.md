@@ -127,3 +127,4 @@ Một việc chỉ được coi là **xong** khi: có code + test, CI xanh, tài
 | `docs/decisions.md` | Nhật ký quyết định (ADR) |
 | `docs/mindmap/` | Mindmap top-down |
 | `docs/research/` | Nghiên cứu chọn đề tài |
+| `demo/` | Kịch bản demo, slide |

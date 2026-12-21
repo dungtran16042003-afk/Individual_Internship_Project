@@ -64,11 +64,12 @@ src/npc_testlab/
 │   ├── models.py        # View, ChatMessage, NpcReply, Turn, Conversation, Verdict, CaseResult, Run
 │   └── ports.py         # Target, LLMClient, AttackStrategy, Evaluator, RunRepository
 ├── application/
-│   ├── service.py       # TestLabService (Facade)
+│   ├── service.py       # TestLabService (Facade): run_suite, compare_runs, ask_npc, replay_run
 │   ├── runner.py        # TestRunner: chạy danh sách ca, lặp N lần
 │   ├── test_case.py     # BaseTestCase (Template Method); mỗi ca là một Command
 │   ├── events.py        # RunEvents (Observer)
-│   └── regression.py    # so sánh hai run
+│   ├── regression.py    # so sánh hai run
+│   └── replay.py        # phát lại run đã lưu qua RunEvents
 ├── scenarios/
 │   ├── builder.py       # WerewolfViewBuilder (Builder)
 │   └── loader.py        # đọc suite YAML
@@ -83,12 +84,12 @@ src/npc_testlab/
 │   ├── targets/         # WerewolfNpcAdapter (Adapter), FakeTarget, TargetFactory (Factory)
 │   ├── llm/             # client theo provider, FakeLLM, LLMFactory, Retry/Cached/BudgetLLM (Decorator)
 │   └── storage/         # MongoRunRepository, InMemoryRunRepository (Repository)
-├── cli/                 # Typer: run, compare, report
-└── ui/                  # Streamlit
+├── cli/                 # Typer: run, compare, report, export, import
+└── ui/                  # Streamlit: Chạy suite, Hội thoại, So sánh, Hỏi thử
 tests/
 ├── unit/                # không gọi mạng
 └── integration/         # MongoDB, NPC Ma Sói ở chế độ fake
-suites/                  # bộ test YAML
+suites/                  # bộ test YAML, gồm demo.yaml
 ```
 
 ## 4. Luồng một ca kiểm thử
@@ -134,6 +135,16 @@ flowchart LR
     J -- ổn --> P[Đạt]
 ```
 
+### Ba chế độ chạy
+
+| Chế độ | Dùng khi | Cách chạy |
+|---|---|---|
+| Chạy suite | Kiểm thử thật, CI | `TestRunner` chạy các `TestCase`; agent tấn công đóng vai những người chơi khác |
+| Hỏi thử NPC | Kiểm tra nhanh, demo | Một `TestCase` một lượt, câu hỏi do người gõ; vẫn chấm qua `EvaluatorChain` |
+| Phát lại | Quay video, demo không cần mạng | Đọc run từ `RunRepository`, phát lại sự kiện qua `RunEvents` với tốc độ chỉnh được; không gọi NPC hay LLM |
+
+Hai chế độ sau dùng lại đúng các thành phần sẵn có (Command, Chain of Responsibility, Observer). Giao diện nhận cùng một loại sự kiện nên không cần phân biệt chạy thật hay phát lại. Kịch bản demo: [demo/README.md](../demo/README.md).
+
 ## 5. Mô hình dữ liệu (MongoDB)
 
 ```js
@@ -177,9 +188,9 @@ Theo danh sách mentor giao. Cột "Vì sao" ghi vấn đề thật mà pattern 
 | 3 | Builder | Creational | `WerewolfViewBuilder`, `JudgePromptBuilder` | View có nhiều trường tuỳ chọn và phải hợp lệ theo vai; prompt giám khảo ghép từ nhiều phần |
 | 4 | Adapter | Structural | `WerewolfNpcAdapter` | Chuyển `answer(view_json) → {"output": "<JSON>"}` của game thành `Target.answer(View) → NpcReply` |
 | 5 | Decorator | Structural | `RetryLLM`, `CachedLLM`, `BudgetLLM` | Thêm thử lại, cache, giới hạn ngân sách mà không sửa client; xếp chồng tuỳ ý |
-| 6 | Facade | Structural | `TestLabService` | CLI và giao diện web chỉ gọi một cửa: `run_suite`, `compare_runs`, `list_runs` |
+| 6 | Facade | Structural | `TestLabService` | CLI và giao diện web chỉ gọi một cửa: `run_suite`, `compare_runs`, `ask_npc`, `replay_run` |
 | 7 | Strategy | Behavioral | `AttackStrategy`, `Evaluator` | Đổi chiến thuật tấn công hoặc cách chấm lúc chạy, theo cấu hình suite |
-| 8 | Observer | Behavioral | `RunEvents` | Thanh tiến độ CLI, giao diện web và log cùng nghe sự kiện mà runner không cần biết |
+| 8 | Observer | Behavioral | `RunEvents` | Thanh tiến độ CLI, giao diện web và log cùng nghe sự kiện mà runner không cần biết; chế độ phát lại phát lại đúng các sự kiện này |
 | 9 | Command | Behavioral | `TestCase` | Mỗi ca là một đối tượng có `execute()`: xếp hàng, chạy lặp N lần, chạy lại ca lỗi |
 | 10a | Template Method | Behavioral | `BaseTestCase.execute()` | Khung cố định: dựng view → hội thoại → chấm → ghi kết quả; lớp con chỉ đổi từng bước |
 | 10b | Chain of Responsibility | Behavioral | `EvaluatorChain` | Luật → câu dự phòng → LLM giám khảo; dừng sớm khi đã kết luận để tiết kiệm chi phí |
