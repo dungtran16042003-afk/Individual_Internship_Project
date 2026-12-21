@@ -20,3 +20,7 @@ Mọi thay đổi đáng chú ý của dự án được ghi tại đây.
 ### Removed
 
 - `docs/engineering.md`: thiết kế cho đề tài Text-to-SQL, thay bằng `docs/architecture.md`.
+
+### Fixed
+
+- Sơ đồ Mermaid bị cắt chữ trên GitHub: chia nhãn dài thành các dòng ngắn (README, kiến trúc, mindmap).

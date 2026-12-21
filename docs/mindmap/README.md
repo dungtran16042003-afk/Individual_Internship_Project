@@ -9,57 +9,57 @@
 mindmap
   root((NPC TestLab))
     Vấn đề
-      Kiểm thử NPC bằng tay, một lượt
-      Lộ ngầm và bịa sự kiện khó bắt
-      Câu dự phòng che lỗi
-      Không đo được hồi quy
-      Bằng chứng từ game Ma Sói
+      Kiểm thử NPC<br/>bằng tay,<br/>một lượt
+      Lộ ngầm và<br/>bịa sự kiện<br/>khó bắt
+      Câu dự phòng<br/>che lỗi
+      Không đo<br/>được hồi quy
+      Bằng chứng<br/>từ game<br/>Ma Sói
     Người dùng
-      Lập trình viên game AI
+      Lập trình viên<br/>game AI
       QA game
     Tính năng
       MVP v0.1.0
-        Adapter NPC Ma Sói
+        Adapter<br/>NPC Ma Sói
         Sinh kịch bản
-        Tấn công nhiều lượt
-        Chấm bằng luật
+        Tấn công<br/>nhiều lượt
+        Chấm<br/>bằng luật
         CLI
       v1.0.0
-        LLM giám khảo
-        Chạy lặp N lần
-        Báo cáo hồi quy
-        Giao diện web
-        GitHub Action mẫu
-        Hỏi thử NPC và phát lại
+        LLM<br/>giám khảo
+        Chạy lặp<br/>N lần
+        Báo cáo<br/>hồi quy
+        Giao diện<br/>web
+        GitHub Action<br/>mẫu
+        Hỏi thử NPC<br/>và phát lại
     Kiến trúc
       Domain
       Application
       Infrastructure
-      Interface CLI và Web
-    Kỹ thuật phần mềm
+      Interface<br/>CLI và Web
+    Kỹ thuật<br/>phần mềm
       SOLID
-      10 design pattern
-      Unit test và CI
+      10 design<br/>pattern
+      Unit test<br/>và CI
       GitHub Flow
     Đo lường
       Tỉ lệ đạt
       Tỉ lệ rò rỉ
-      Tỉ lệ câu dự phòng
-      Đồng thuận giám khảo và người
-      Chi phí và độ trễ
-    Kế hoạch 14 ngày
-      Tuần 1 MVP v0.1.0
-      Tuần 2 v1.0.0
+      Tỉ lệ câu<br/>dự phòng
+      Đồng thuận<br/>giám khảo<br/>và người
+      Chi phí<br/>và độ trễ
+    Kế hoạch<br/>14 ngày
+      Tuần 1<br/>MVP v0.1.0
+      Tuần 2<br/>v1.0.0
     Demo
-      Luật chơi 1–2 câu
+      Luật chơi<br/>1–2 câu
       Hỏi thử NPC
-      Chạy bộ test tự động
-      So sánh v1 và v2
-      Quay video từng cảnh
+      Chạy bộ test<br/>tự động
+      So sánh<br/>v1 và v2
+      Quay video<br/>từng cảnh
     Rủi ro
       Chi phí API
-      Giám khảo chấm sai
-      Phụ thuộc game của nhóm
+      Giám khảo<br/>chấm sai
+      Phụ thuộc<br/>game<br/>của nhóm
 ```
 
 | Nhánh | Tài liệu chi tiết |

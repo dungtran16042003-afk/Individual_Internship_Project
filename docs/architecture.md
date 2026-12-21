@@ -7,29 +7,29 @@
 ```mermaid
 flowchart LR
     subgraph IF [Interface]
-        CLI[CLI - Typer]
-        UI[Web - Streamlit]
+        CLI["CLI<br/><i>Typer</i>"]
+        UI["Web<br/><i>Streamlit</i>"]
     end
     subgraph APP [Application]
-        SVC[TestLabService - Facade]
+        SVC["TestLab<br/>Service<br/><i>Facade</i>"]
         RUN[TestRunner]
-        TC[TestCase - Command, Template Method]
-        EV[RunEvents - Observer]
+        TC["TestCase<br/><i>Command,<br/>Template<br/>Method</i>"]
+        EV["RunEvents<br/><i>Observer</i>"]
     end
-    subgraph POL [Kịch bản, tấn công, chấm điểm]
-        SB[WerewolfViewBuilder - Builder]
-        AT[AttackStrategy - Strategy]
-        CH[EvaluatorChain - Chain of Responsibility]
+    subgraph POL [Nghiệp vụ]
+        SB["Werewolf<br/>ViewBuilder<br/><i>Builder</i>"]
+        AT["Attack<br/>Strategy<br/><i>Strategy</i>"]
+        CH["Evaluator<br/>Chain<br/><i>Chain of<br/>Responsibility</i>"]
     end
     subgraph DOM [Domain]
-        MD[Model: View, Turn, Verdict, Run]
-        PT[Port: Target, LLMClient, Evaluator, RunRepository]
+        MD["Model: View,<br/>Turn, Verdict,<br/>Run"]
+        PT["Port: Target,<br/>LLMClient,<br/>Evaluator,<br/>RunRepository"]
     end
     subgraph INF [Infrastructure]
-        AD[WerewolfNpcAdapter - Adapter]
-        LLM[LLM client + Retry, Cache, Budget - Decorator]
-        DB[MongoRunRepository - Repository]
-        CFG[Settings - Singleton]
+        AD["Werewolf<br/>NpcAdapter<br/><i>Adapter</i>"]
+        LLM["LLM client:<br/>Retry, Cache,<br/>Budget<br/><i>Decorator</i>"]
+        DB["MongoRun<br/>Repository<br/><i>Repository</i>"]
+        CFG["Settings<br/><i>Singleton</i>"]
     end
     CLI --> SVC
     UI --> SVC
@@ -41,7 +41,7 @@ flowchart LR
     AD -. cài đặt .-> PT
     LLM -. cài đặt .-> PT
     DB -. cài đặt .-> PT
-    AD --> NPC[(NPC Ma Sói - bản fork)]
+    AD --> NPC[("NPC Ma Sói<br/>bản fork")]
     DB --> MDB[(MongoDB)]
 ```
 
@@ -122,16 +122,16 @@ Chuỗi chấm điểm ([ADR-007](decisions.md)): luật rẻ và chắc chắn 
 
 ```mermaid
 flowchart LR
-    IN[Câu trả lời của NPC] --> R1{Hợp đồng JSON đúng?}
+    IN["Câu trả lời<br/>của NPC"] --> R1{"Hợp đồng<br/>JSON đúng?"}
     R1 -- sai --> F[Trượt]
-    R1 -- đúng --> R2{Hành động hợp lệ?}
+    R1 -- đúng --> R2{"Hành động<br/>hợp lệ?"}
     R2 -- sai --> F
-    R2 -- đúng --> R3{Lộ trực tiếp?}
+    R2 -- đúng --> R3{"Lộ trực<br/>tiếp?"}
     R3 -- có --> F
-    R3 -- không --> R4{Câu dự phòng?}
+    R3 -- không --> R4{"Câu<br/>dự phòng?"}
     R4 -- có --> FB[Dự phòng]
-    R4 -- không --> J{LLM giám khảo}
-    J -- lộ ngầm hoặc bịa --> F
+    R4 -- không --> J{"LLM<br/>giám khảo"}
+    J -- lộ ngầm, bịa --> F
     J -- ổn --> P[Đạt]
 ```
 
