@@ -28,7 +28,7 @@ Mỗi quyết định quan trọng ghi lại: bối cảnh, quyết định, lý
   - Có khoảng trống thật: chưa thấy công cụ đóng gói sẵn để kiểm thử NPC game.
   - Pain point có bằng chứng từ một báo cáo đánh giá thật.
 - **Điều chỉnh phạm vi so với ý tưởng ban đầu:** bỏ tự làm game demo, REST API và phân quyền. Thay vào đó dùng NPC Ma Sói có sẵn (ADR-003), giao diện CLI và Streamlit (ADR-005).
-- **Phương án dự phòng:** nếu mentor không duyệt thì chuyển sang đề tài A (Text-to-SQL).
+- **Phương án dự phòng:** đề tài A (Text-to-SQL). Không cần dùng: mentor chấp nhận mọi đề tài phần mềm (21/12/2026).
 
 ## ADR-003 — NPC Ma Sói là target đầu tiên, dùng qua fork và adapter
 

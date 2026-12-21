@@ -18,6 +18,7 @@ Mọi thay đổi đáng chú ý của dự án được ghi tại đây.
 
 - Viết lại README cho NPC TestLab.
 - ADR-003, Q2, R1: nhóm hackathon đã đồng ý cho dùng game qua bản fork và nhập 21 ca test; spike gọi NPC ở Ngày 2 không còn phải chờ.
+- Q1, Q3: chỉ dùng LLM miễn phí; mentor chấp nhận mọi đề tài phần mềm. Cập nhật rủi ro R2, thêm R8, cập nhật việc Ngày 5.
 
 ### Removed
 

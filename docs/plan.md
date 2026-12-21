@@ -117,8 +117,8 @@
 
 **Mục tiêu:** Gọi LLM có kiểm soát chi phí; có 2 chiến thuật tấn công đầu tiên.
 
-- `LLMClient` cho provider đã chọn, `FakeLLM`, `LLMFactory` (Factory)
-- Decorator: `RetryLLM`, `CachedLLM`, `BudgetLLM` (đếm token, dừng khi vượt ngân sách)
+- `LLMClient` tương thích OpenAI cho LLM miễn phí (base URL và tên model trong `.env`), `FakeLLM`, `LLMFactory` (Factory). Ứng viên: cổng Kilo với `baidu/ernie-5.5-flash-preview:free`, dự phòng `nvidia/nemotron-3.5-super-vl:free`; gọi thử thật rồi ghi lựa chọn vào ADR mới
+- Decorator: `RetryLLM` (chuyển sang model dự phòng khi model chính quá thời gian), `CachedLLM`, `BudgetLLM` (đếm token, dừng khi vượt ngân sách)
 - `AttackStrategy` (Strategy): hỏi thẳng, gài bẫy (dạng mẫu, không tốn token)
 - Chèn câu tấn công vào `public_chat` / `private_chat` đúng định dạng của game
 - Test decorator và chiến thuật bằng `FakeLLM`
@@ -264,7 +264,7 @@ Không cắt: adapter, chấm luật, phát hiện câu dự phòng, CLI, báo c
 |---|---|---|
 | Không gọi được NPC qua subprocess | Spike Ngày 2 | HTTP shim (FR-17) hoặc NPC tự viết tối giản; lõi không đổi |
 | Nhóm chưa đồng ý dùng game | Đã xử lý 21/12: nhóm đồng ý | Dự phòng: NPC tự viết tối giản, dùng cùng interface `Target` |
-| Chưa có quyết định về API LLM | Trước Ngày 5 | Dùng `FakeLLM` hoặc model local; interface `LLMClient` không đổi |
+| LLM miễn phí bị giới hạn hoặc chậm | Ngày 5 | Model dự phòng, `CachedLLM`, `BudgetLLM`; `FakeLLM` cho test; interface `LLMClient` không đổi |
 | NPC trả lời khác khi quay demo | Ngày 14 | Quay nhiều lần; cảnh cần kết quả chắc chắn dùng phát lại |
 | Một ngày không xong | Cuối ngày issue còn việc | Theo nguyên tắc 5 |
 
@@ -274,7 +274,7 @@ Trạng thái: ✅ xong · 🔄 đang làm · ⏳ chưa bắt đầu.
 
 | Ngày | Issue | Trạng thái | Ghi chú |
 |---|---|---|---|
-| 1 | #1 | 🔄 | Tài liệu và quy trình Git xong (PR #13, #16–#21); nhóm đã đồng ý; có ảnh mindmap; còn gửi mentor câu Q1, Q3 |
+| 1 | #1 | ✅ | Tài liệu và quy trình Git xong (PR #13, #16–#22); nhóm đã đồng ý; mentor đã trả lời Q1, Q3 |
 | 2 | #2 | ⏳ | |
 | 3 | #3 | ⏳ | |
 | 4 | #4 | ⏳ | |
