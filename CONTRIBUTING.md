@@ -19,7 +19,7 @@ Hook sẽ tự: chặn commit thẳng vào `main`, chạy `ruff`, kiểm tra YAM
 issue ──► nhánh từ main ──► commit nhỏ ──► push ──► Pull Request ──► CI xanh + tự review ──► merge ──► xoá nhánh
 ```
 
-1. **Chọn issue.** Mỗi ngày trong [kế hoạch](docs/plan.md) có một issue, gom theo milestone tuần.
+1. **Chọn issue.** Mỗi ngày trong [kế hoạch](docs/plan.md) có một issue, gom theo milestone tuần. Xong việc của ngày thì dừng, không làm sang việc của ngày sau khi chưa thống nhất.
 2. **Tạo nhánh từ `main` mới nhất:**
    ```bash
    git switch main && git pull
@@ -101,12 +101,12 @@ docs(adr): ghi quyết định dùng MongoDB
 | `priority:` | `P0` (Must), `P1` (Should), `P2` (Could) — khớp mức ưu tiên trong [requirements](docs/requirements.md) |
 | khác | `plan: daily` (việc theo ngày), `status: blocked` (đang bị chặn) |
 
-Milestone: **Tuần 1 — MVP v0.1.0** (ngày 1–5) và **Tuần 2 — v1.0.0** (ngày 6–12).
+Milestone: **Tuần 1 — MVP v0.1.0** (ngày 1–7) và **Tuần 2 — v1.0.0** (ngày 8–14).
 
 ## 8. Code style và Definition of Done
 
 - PEP 8, kiểm bằng `ruff`; có type hints, kiểm bằng `mypy`.
-- Tầng `domain` không import thư viện ngoài; phụ thuộc chỉ hướng vào trong (xem [kiến trúc](docs/architecture.md)).
+- Tầng `domain` chỉ dùng thư viện chuẩn và Pydantic; phụ thuộc chỉ hướng vào trong (xem [kiến trúc](docs/architecture.md)).
 - Áp dụng SOLID; dùng design pattern khi giải quyết vấn đề thật và ghi lý do.
 - Unit test không gọi mạng: dùng `FakeLLM`, `FakeTarget`, repository trong bộ nhớ.
 
@@ -114,7 +114,7 @@ Một việc chỉ được coi là **xong** khi: có code + test, CI xanh, tài
 
 ## 9. Phiên bản và phát hành
 
-- Đánh số theo [Semantic Versioning](https://semver.org/): `v0.1.0` (MVP, ngày 5), `v1.0.0` (hoàn thiện, ngày 12).
+- Đánh số theo [Semantic Versioning](https://semver.org/): `v0.1.0` (MVP, ngày 7), `v1.0.0` (hoàn thiện, ngày 14).
 - Mỗi phiên bản: gắn tag Git, tạo GitHub Release, chuyển mục `Unreleased` trong CHANGELOG thành số phiên bản.
 
 ## 10. Tài liệu
