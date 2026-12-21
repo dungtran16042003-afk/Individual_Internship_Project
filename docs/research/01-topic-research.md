@@ -29,27 +29,56 @@
 | 9 | Tạo câu hỏi ôn tập từ tài liệu | Nhân viên mới học tài liệu nội bộ, nhanh quên | Sinh câu hỏi, lặp lại ngắt quãng, chấm tự luận | ★★★☆☆ |
 | 10 | Quản lý chi tiêu từ sao kê | Cá nhân không biết tiền tiêu vào đâu | Phân loại giao dịch, phát hiện bất thường | ★★☆☆☆ |
 
-Các đề tài 6–10 bị loại vì phổ biến, khó lấy dữ liệu, hoặc chưa đủ độ sâu kỹ thuật.
+Năm đề tài dẫn đầu (1–5) được đưa vào vòng 2 để nghiên cứu sâu. Các đề tài 6–10 bị loại vì phổ biến, khó lấy dữ liệu, hoặc chưa đủ độ sâu kỹ thuật.
 
-## Vòng 2: so sánh shortlist
+## Vòng 2: nghiên cứu sâu 5 đề tài
 
-Nghiên cứu chi tiết từng đề tài:
-
-- [Đề tài A — Text-to-SQL](02-text-to-sql.md)
-- [Đề tài B — Phân tích rủi ro hợp đồng](03-contract-risk.md)
-
-| Tiêu chí | A. Text-to-SQL | B. Rủi ro hợp đồng |
+| | Đề tài | Tài liệu nghiên cứu |
 |---|---|---|
-| Độ sâu kỹ thuật | ★★★★★ schema linking, tự sửa, bảo mật nhiều lớp | ★★★★☆ xử lý tài liệu, RAG, phân loại |
-| Khả thi trong 2 tuần | ★★★★☆ | ★★★☆☆ khâu tách điều khoản tốn công |
-| Độ khác biệt | ★★★★☆ | ★★★★★ ít sản phẩm cho người không chuyên luật tại VN |
-| Khả năng demo | ★★★★★ hỏi → biểu đồ trong vài giây | ★★★★☆ |
-| Dữ liệu đánh giá | ★★★★★ database mẫu có sẵn, kết quả kiểm chứng tự động | ★★★☆☆ phải tự gắn nhãn, cần kiến thức pháp lý |
-| Rủi ro | Độ chính xác với câu hỏi phức tạp | Trách nhiệm khi đưa ra nhận định pháp lý |
+| A | Text-to-SQL: hỏi dữ liệu bằng tiếng Việt | [02-text-to-sql.md](02-text-to-sql.md) |
+| B | Phân tích rủi ro hợp đồng | [03-contract-risk.md](03-contract-risk.md) |
+| C | Số hóa chứng từ chi phí | [04-expense-documents.md](04-expense-documents.md) |
+| D | Phân loại và điều phối ticket CSKH | [05-ticket-triage.md](05-ticket-triage.md) |
+| E | Dự báo nhu cầu và gợi ý nhập hàng | [06-demand-forecast.md](06-demand-forecast.md) |
 
-**Đánh giá sơ bộ:** nghiêng về **Đề tài A** vì kiểm chứng kết quả được tự động và khách quan (so sánh kết quả truy vấn), phù hợp với mục tiêu "đo lường được". Quyết định cuối cùng ghi trong [decisions.md](../decisions.md).
+Mỗi tài liệu gồm: người dùng và pain point, user story, phạm vi MVP, sản phẩm tương tự, hiện trạng nghiên cứu và dữ liệu, kiến trúc dự kiến, thách thức kỹ thuật, cách đánh giá, thí nghiệm kiểm chứng đầu tiên.
+
+### Điều chỉnh sau nghiên cứu
+
+- **Đề tài 3 (tự động nhập hóa đơn) → C (số hóa chứng từ chi phí):** hóa đơn điện tử dạng XML bắt buộc từ 01/07/2022, nên OCR hóa đơn VAT ít giá trị. Trọng tâm chuyển sang chứng từ dạng ảnh (biên lai, hóa đơn bán lẻ) kết hợp đọc XML.
+
+### Ma trận đánh giá có trọng số
+
+Thang điểm 1–5 cho mỗi tiêu chí, nhân trọng số.
+
+| Tiêu chí | Trọng số | A | B | C | D | E |
+|---|---|---|---|---|---|---|
+| Độ sâu kỹ thuật | 25% | 5 | 4 | 4 | 4 | 4 |
+| Khả thi trong 2 tuần | 20% | 4 | 3 | 4 | 4 | 4 |
+| Dữ liệu đánh giá sẵn có | 20% | 5 | 2 | 4 | 3 | 5 |
+| Khác biệt và giá trị thực tế | 15% | 4 | 5 | 3 | 3 | 4 |
+| Khả năng demo | 10% | 5 | 4 | 4 | 4 | 4 |
+| Mức an toàn (rủi ro thấp) | 10% | 4 | 2 | 4 | 4 | 4 |
+| **Tổng** | | **4,55** | **3,35** | **3,85** | **3,65** | **4,20** |
+
+Căn cứ chấm điểm chính:
+
+| Đề tài | Điểm mạnh | Điểm yếu |
+|---|---|---|
+| A | Kết quả kiểm chứng tự động (so sánh kết quả truy vấn); benchmark và database mẫu có sẵn | Độ chính xác giảm mạnh với database phức tạp (Spider 2.0) |
+| B | Khoảng trống thị trường rõ cho người không chuyên luật | Phải tự gắn nhãn dữ liệu pháp lý; trách nhiệm khi đưa nhận định pháp lý |
+| C | Có dữ liệu biên lai tiếng Việt (MC-OCR 2021); so sánh được OCR + LLM với VLM | Đã có công cụ OCR tiếng Việt; hóa đơn điện tử thu hẹp phạm vi |
+| D | Bài toán cân bằng chi phí – độ chính xác có chiều sâu | Chưa có dữ liệu ticket CSKH tiếng Việt công khai; Zendesk đã làm tốt |
+| E | Dữ liệu giàu (Favorita, M5); so sánh 3 thế hệ mô hình; khoảng trống rõ ở phần mềm bán hàng Việt Nam | Vai trò của LLM chỉ là giải thích, phần lõi là ML chuỗi thời gian |
+
+### Kết luận vòng 2
+
+Thứ hạng: **A (4,55) > E (4,20) > C (3,85) > D (3,65) > B (3,35)**.
+
+Quyết định cuối cùng ghi trong [decisions.md](../decisions.md).
 
 ## Bước tiếp theo
 
 - Chốt đề tài, ghi vào [decisions.md](../decisions.md).
+- Chạy thí nghiệm kiểm chứng đầu tiên của đề tài đã chốt (mục 9 trong tài liệu đề tài).
 - Vẽ mindmap top-down cho đề tài đã chốt.
