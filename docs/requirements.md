@@ -141,7 +141,7 @@ Tiêu chí chấp nhận chính:
 
 | ID | Rủi ro | Khả năng | Ảnh hưởng | Cách giảm |
 |---|---|---|---|---|
-| R1 | Nhóm hackathon không đồng ý cho dùng game | Thấp | Cao | Thay bằng NPC tự viết tối giản qua cùng interface `Target` |
+| R1 | Nhóm hackathon không đồng ý cho dùng game | Thấp | Cao | Đã xử lý: nhóm đồng ý ngày 21/12/2026. Dự phòng: NPC tự viết tối giản qua cùng interface `Target` |
 | R2 | Không được dùng API LLM trả phí | Trung bình | Trung bình | Dùng model local; chiến thuật dạng mẫu không cần LLM |
 | R3 | LLM giám khảo chấm sai | Trung bình | Cao | Luật chạy trước; kiểm định bằng nhãn tay; chạy lặp N lần |
 | R4 | Không gọi được NPC qua subprocess | Thấp | Cao | Thử ngay Ngày 2; phương án HTTP shim (FR-17) |
@@ -162,5 +162,5 @@ Tiêu chí chấp nhận chính:
 | # | Câu hỏi | Hỏi ai | Ảnh hưởng nếu chưa có trả lời |
 |---|---|---|---|
 | Q1 | Được dùng API LLM trả phí không, hay chỉ model local? | Mentor | Chọn provider ở Ngày 5; trong lúc chờ dùng `FakeLLM` |
-| Q2 | Nhóm có đồng ý cho dùng game qua bản fork, và nhập 21 ca test có ghi nguồn không? | Nhóm hackathon | Cần trước Ngày 3 (R1) |
+| Q2 | Nhóm có đồng ý cho dùng game qua bản fork, và nhập 21 ca test có ghi nguồn không? | Nhóm hackathon | Đã trả lời 21/12/2026: đồng ý dùng qua bản fork. Nhập 21 ca test: cần xác nhận trước Ngày 12 |
 | Q3 | Đề tài có phù hợp định hướng của công ty không? | Mentor | Phương án dự phòng: đề tài A ([ADR-002](decisions.md)) |
