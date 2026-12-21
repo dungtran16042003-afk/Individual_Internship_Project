@@ -215,7 +215,7 @@
 - Suite demo `suites/demo.yaml`: 3–4 ca tiêu biểu (đạt, lộ ngầm, dự phòng)
 - Xuất và nạp lại run dạng JSON vào `demo/data/`
 - Docker Compose: MongoDB và giao diện
-- Suite chính thức đủ ≥ 30 ca, đủ các vai có bí mật; (nếu nhóm đồng ý) nhập 21 ca từ bộ test hackathon, ghi nguồn
+- Suite chính thức đủ ≥ 30 ca, đủ các vai có bí mật; nhập 21 ca từ bộ test hackathon (nhóm đã đồng ý), ghi nguồn
 
 **Hoàn thành khi:** Chạy được cảnh 1 và 2 trong `demo/README.md`; `docker compose up` mở được giao diện.
 
@@ -274,7 +274,7 @@ Trạng thái: ✅ xong · 🔄 đang làm · ⏳ chưa bắt đầu.
 
 | Ngày | Issue | Trạng thái | Ghi chú |
 |---|---|---|---|
-| 1 | #1 | 🔄 | Tài liệu và quy trình Git xong (PR #13, #16, #17, #18, #19); nhóm đã đồng ý; chờ ảnh mindmap và ý kiến mentor |
+| 1 | #1 | 🔄 | Tài liệu và quy trình Git xong (PR #13, #16–#20); nhóm đã đồng ý; chờ ảnh mindmap và ý kiến mentor |
 | 2 | #2 | ⏳ | |
 | 3 | #3 | ⏳ | |
 | 4 | #4 | ⏳ | |

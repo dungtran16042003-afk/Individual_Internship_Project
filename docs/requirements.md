@@ -162,5 +162,5 @@ Tiêu chí chấp nhận chính:
 | # | Câu hỏi | Hỏi ai | Ảnh hưởng nếu chưa có trả lời |
 |---|---|---|---|
 | Q1 | Được dùng API LLM trả phí không, hay chỉ model local? | Mentor | Chọn provider ở Ngày 5; trong lúc chờ dùng `FakeLLM` |
-| Q2 | Nhóm có đồng ý cho dùng game qua bản fork, và nhập 21 ca test có ghi nguồn không? | Nhóm hackathon | Đã trả lời 21/12/2026: đồng ý dùng qua bản fork. Nhập 21 ca test: cần xác nhận trước Ngày 12 |
+| Q2 | Nhóm có đồng ý cho dùng game qua bản fork, và nhập 21 ca test có ghi nguồn không? | Nhóm hackathon | Đã trả lời 21/12/2026: đồng ý cả hai |
 | Q3 | Đề tài có phù hợp định hướng của công ty không? | Mentor | Phương án dự phòng: đề tài A ([ADR-002](decisions.md)) |
