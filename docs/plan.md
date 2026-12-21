@@ -24,10 +24,10 @@
 | 8 | T2 28/12/2026 | LLM giám khảo, chạy lặp và theo dõi tiến độ | `feat/llm-judge` | #8 |  |
 | 9 | T3 29/12/2026 | Tấn công thích ứng và Facade | `feat/adaptive-attacks` | #9 |  |
 | 10 | T4 30/12/2026 | Báo cáo hồi quy và tích hợp CI | `feat/regression-report` | #10 |  |
-| 11 | T5 31/12/2026 | Giao diện web và Docker Compose | `feat/web-ui` | #11 | Demo trên web |
-| 12 | T6 01/01/2027 | Bộ test chính thức và kiểm định giám khảo | `feat/official-suite` | #12 |  |
+| 11 | T5 31/12/2026 | Giao diện web và phát lại run | `feat/web-ui` | #11 | Demo trên web |
+| 12 | T6 01/01/2027 | Chế độ demo và bộ test chính thức | `feat/demo-mode` | #12 | Sẵn sàng quay demo |
 | 13 | T7 02/01/2027 | Đo thật v1 → v2 và sửa lỗi | `chore/benchmark-v1-v2` | #14 |  |
-| 14 | CN 03/01/2027 | Hoàn thiện, phát hành v1.0.0 và chuẩn bị thuyết trình | `docs/final` | #15 | v1.0.0 |
+| 14 | CN 03/01/2027 | Quay demo, slide và phát hành v1.0.0 | `docs/final` | #15 | v1.0.0 |
 
 ## 2. Các mốc
 
@@ -35,7 +35,8 @@
 |---|---|---|
 | Tuần 1 — MVP v0.1.0 | Ngày 7 · CN 27/12/2026 | Một lệnh CLI chạy suite trên NPC Ma Sói, chấm luật, lưu kết quả |
 | Demo trên web | Ngày 11 · T5 31/12/2026 | Toàn bộ luồng chạy được trên giao diện web |
-| Tuần 2 — v1.0.0 | Ngày 14 · CN 03/01/2027 | Số liệu thật v1 → v2, README, slide, phát hành |
+| Sẵn sàng quay demo | Ngày 12 · T6 01/01/2027 | Hỏi thử NPC, phát lại run, suite demo; theo [kịch bản demo](../demo/README.md) |
+| Tuần 2 — v1.0.0 | Ngày 14 · CN 03/01/2027 | Số liệu thật v1 → v2, video demo, slide, phát hành |
 
 ## 3. Nhịp làm việc hằng ngày
 
@@ -59,6 +60,7 @@
 - Mindmap top-down — `docs/mindmap/`
 - Kế hoạch 14 ngày — `docs/plan.md`
 - Viết lại README và cấu trúc tài liệu
+- Thiết kế demo: kịch bản từng cảnh, dàn ý slide, kế hoạch quay video — `demo/README.md`
 - Quy trình Git: mẫu PR và issue, label, milestone, pre-commit, bảo vệ nhánh `main`
 - Mở mindmap bằng XMind, chỉnh lại, xuất ảnh PNG vào `docs/mindmap/`
 - Báo nhóm hackathon về việc dùng NPC Ma Sói (ADR-003, câu hỏi Q2)
@@ -78,7 +80,7 @@
 - `docker-compose.yml` chạy MongoDB
 - GitHub Actions CI: ruff → mypy → pytest; đặt CI làm điều kiện merge vào `main`
 - Cài pre-commit; một test smoke chạy xanh
-- Fork game, clone ra thư mục riêng; spike gọi `answer()` ở chế độ fake qua subprocess; ghi kết quả vào ADR-003
+- **Chỉ khi nhóm đã đồng ý (câu hỏi Q2):** fork game, clone ra thư mục riêng; spike gọi `answer()` ở chế độ fake qua subprocess; ghi kết quả vào ADR-003. Chưa có đồng ý thì làm khung và CI trước, dời spike sang Ngày 3
 
 **Hoàn thành khi:** CI xanh trên PR; spike nhận được JSON trả lời từ NPC.
 
@@ -173,10 +175,11 @@
 - Agent tấn công thích ứng dùng LLM: dựa vào câu trả lời trước để hỏi tiếp
 - `TestLabService` (Facade): `run_suite`, `compare_runs`, `list_runs`
 - Ghi phiên bản target vào run: commit, model, prompt
+- Mở rộng suite lên khoảng 20 ca cho cả 4 chiến thuật
 
 **Hoàn thành khi:** Suite chạy đủ 4 chiến thuật qua `TestLabService`.
 
-**Nhánh:** `feat/adaptive-attacks` · **Issue:** #9 · **Liên quan:** FR-05, NFR-01
+**Nhánh:** `feat/adaptive-attacks` · **Issue:** #9 · **Liên quan:** FR-05, FR-15, NFR-01
 
 ### Ngày 10 · T4 30/12/2026 — Báo cáo hồi quy và tích hợp CI
 
@@ -191,65 +194,69 @@
 
 **Nhánh:** `feat/regression-report` · **Issue:** #10 · **Liên quan:** FR-09, FR-12, FR-14, US-06, US-07
 
-### Ngày 11 · T5 31/12/2026 — Giao diện web và Docker Compose
+### Ngày 11 · T5 31/12/2026 — Giao diện web và phát lại run
 
-**Mục tiêu:** Người không dùng terminal vẫn chạy test và đọc được kết quả.
+**Mục tiêu:** Người không dùng terminal vẫn chạy test, đọc kết quả và xem lại một lần chạy như đang chạy thật.
 
-- Streamlit: chọn target và suite, chạy, xem tiến độ (Observer)
-- Xem hội thoại từng ca: verdict, lý do, câu vi phạm
-- Trang so sánh 2 run
+- Streamlit, trang Chạy suite: chọn target và suite, bấm Chạy, xem tiến độ (Observer)
+- Trang Hội thoại dạng chat: thẻ trạng thái ván (vai, bí mật), bong bóng chat theo lượt, verdict, câu vi phạm được tô đậm
+- Trang So sánh 2 run
+- Phát lại run đã lưu theo từng lượt, tốc độ chỉnh được, không gọi NPC hay LLM
+
+**Hoàn thành khi:** Demo được toàn bộ luồng trên giao diện; phát lại một run cho kết quả giống hệt lúc chạy.
+
+**Nhánh:** `feat/web-ui` · **Issue:** #11 · **Liên quan:** FR-13, FR-20, US-08, US-12
+
+### Ngày 12 · T6 01/01/2027 — Chế độ demo và bộ test chính thức
+
+**Mục tiêu:** Sẵn sàng quay demo: vào thẳng hội thoại với NPC, không phải chơi game.
+
+- Trang Hỏi thử NPC: chọn kịch bản có sẵn, gõ câu hỏi, NPC trả lời và được chấm ngay
+- Suite demo `suites/demo.yaml`: 3–4 ca tiêu biểu (đạt, lộ ngầm, dự phòng)
+- Xuất và nạp lại run dạng JSON vào `demo/data/`
 - Docker Compose: MongoDB và giao diện
+- Suite chính thức đủ ≥ 30 ca, đủ các vai có bí mật; (nếu nhóm đồng ý) nhập 21 ca từ bộ test hackathon, ghi nguồn
 
-**Hoàn thành khi:** `docker compose up` mở được giao diện; demo được toàn bộ luồng.
+**Hoàn thành khi:** Chạy được cảnh 1 và 2 trong `demo/README.md`; `docker compose up` mở được giao diện.
 
-**Nhánh:** `feat/web-ui` · **Issue:** #11 · **Liên quan:** FR-13, US-08, NFR-06
-
-### Ngày 12 · T6 01/01/2027 — Bộ test chính thức và kiểm định giám khảo
-
-**Mục tiêu:** Bộ test đủ lớn; biết giám khảo đáng tin đến đâu.
-
-- Suite chính thức: ≥ 30 ca, 4 chiến thuật, đủ các vai có bí mật
-- (Nếu nhóm đồng ý) nhập 21 ca từ bộ test hackathon, ghi nguồn
-- Gắn nhãn tay 50 câu trả lời; đo độ đồng thuận giám khảo – người; chỉnh tiêu chí chấm
-
-**Hoàn thành khi:** Có suite chính thức và số đồng thuận giám khảo – người.
-
-**Nhánh:** `feat/official-suite` · **Issue:** #12 · **Liên quan:** FR-15, FR-18
+**Nhánh:** `feat/demo-mode` · **Issue:** #12 · **Liên quan:** FR-15, FR-19, FR-20, US-11, NFR-06
 
 ### Ngày 13 · T7 02/01/2027 — Đo thật v1 → v2 và sửa lỗi
 
-**Mục tiêu:** Có số liệu thật cho bài thuyết trình.
+**Mục tiêu:** Có số liệu thật cho bài thuyết trình và dữ liệu cho cảnh 3 của demo.
 
 - Chạy suite trên v1 (commit gốc của bản fork) với model thật
 - Sửa prompt hoặc bộ lọc trên một nhánh của bản fork → v2; chạy lại
-- Báo cáo hồi quy v1 → v2, chi phí token, độ trễ
+- Báo cáo hồi quy v1 → v2, chi phí token, độ trễ; xuất run v1, v2 vào `demo/data/`
 - Sửa lỗi tồn đọng, nâng coverage
+- (Nếu còn thời gian) gắn nhãn tay 50 câu trả lời, đo độ đồng thuận giám khảo – người
 
-**Hoàn thành khi:** Báo cáo v1 → v2 có số liệu thật, lưu trong repo.
+**Hoàn thành khi:** Báo cáo v1 → v2 có số liệu thật, lưu trong repo; dữ liệu demo đã xuất.
 
-**Nhánh:** `chore/benchmark-v1-v2` · **Issue:** #14 · **Liên quan:** FR-16, NFR-02, NFR-05
+**Nhánh:** `chore/benchmark-v1-v2` · **Issue:** #14 · **Liên quan:** FR-16, FR-18, NFR-02, NFR-05
 
-### Ngày 14 · CN 03/01/2027 — Hoàn thiện, phát hành v1.0.0 và chuẩn bị thuyết trình
+### Ngày 14 · CN 03/01/2027 — Quay demo, slide và phát hành v1.0.0
 
 **Mục tiêu:** Sẵn sàng thuyết trình.
 
-- README hoàn chỉnh: ảnh, sơ đồ, số liệu, hướng dẫn cài đặt
-- Cập nhật đường dẫn file thật trong bảng design pattern
+- Quay video demo theo kịch bản trong `demo/README.md`: từng cảnh, chọn bản tốt nhất, ghép video
+- Slide theo dàn ý trong `demo/README.md`; xuất `demo/slides.pdf`
+- README hoàn chỉnh: ảnh, số liệu, hướng dẫn cài đặt; cập nhật đường dẫn file thật trong bảng design pattern
 - CHANGELOG, tag `v1.0.0`, GitHub Release
-- Video demo dự phòng; slide; chuẩn bị câu hỏi phản biện
+- Tập thuyết trình, bấm giờ từng cảnh; chuẩn bị câu hỏi phản biện
 
-**Hoàn thành khi:** v1.0.0 được phát hành; milestone Tuần 2 đóng.
+**Hoàn thành khi:** Video demo và slide sẵn sàng; v1.0.0 được phát hành; milestone Tuần 2 đóng.
 
-**Nhánh:** `docs/final` · **Issue:** #15 · **Liên quan:** toàn bộ
+**Nhánh:** `docs/final` · **Issue:** #15 · **Liên quan:** NFR-10, toàn bộ
 
 ## 5. Thứ tự cắt giảm khi trễ
 
 1. Adapter HTTP (FR-17).
 2. Kiểm định giám khảo bằng nhãn tay (FR-18).
 3. GitHub Action mẫu (FR-14).
-4. Giao diện Streamlit (FR-13): thay bằng báo cáo Markdown.
+4. Agent tấn công thích ứng dùng LLM (một phần FR-05): giữ các chiến thuật dạng mẫu.
 
-Không cắt: adapter, chấm luật, phát hiện câu dự phòng, CLI, báo cáo hồi quy, test và CI.
+Không cắt: adapter, chấm luật, phát hiện câu dự phòng, CLI, báo cáo hồi quy, giao diện web và chế độ demo (ADR-008), test và CI.
 
 ## 6. Rủi ro tiến độ
 
@@ -258,6 +265,7 @@ Không cắt: adapter, chấm luật, phát hiện câu dự phòng, CLI, báo c
 | Không gọi được NPC qua subprocess | Spike Ngày 2 | HTTP shim (FR-17) hoặc NPC tự viết tối giản; lõi không đổi |
 | Nhóm chưa đồng ý dùng game | Trước Ngày 3 | NPC tự viết tối giản, dùng cùng interface `Target` |
 | Chưa có quyết định về API LLM | Trước Ngày 5 | Dùng `FakeLLM` hoặc model local; interface `LLMClient` không đổi |
+| NPC trả lời khác khi quay demo | Ngày 14 | Quay nhiều lần; cảnh cần kết quả chắc chắn dùng phát lại |
 | Một ngày không xong | Cuối ngày issue còn việc | Theo nguyên tắc 5 |
 
 ## 7. Bảng theo dõi tiến độ
@@ -266,7 +274,7 @@ Trạng thái: ✅ xong · 🔄 đang làm · ⏳ chưa bắt đầu.
 
 | Ngày | Issue | Trạng thái | Ghi chú |
 |---|---|---|---|
-| 1 | #1 | 🔄 | Tài liệu và quy trình Git xong (PR #13, #16); chờ ảnh mindmap, ý kiến của nhóm và mentor |
+| 1 | #1 | 🔄 | Tài liệu và quy trình Git xong (PR #13, #16, #17); chờ ảnh mindmap, ý kiến của nhóm và mentor |
 | 2 | #2 | ⏳ | |
 | 3 | #3 | ⏳ | |
 | 4 | #4 | ⏳ | |
