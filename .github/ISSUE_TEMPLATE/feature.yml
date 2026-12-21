@@ -1,0 +1,29 @@
+name: Tính năng / Công việc
+description: Đề xuất tính năng hoặc một công việc cần làm
+title: "feat: "
+labels: ["type: feat"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Mục tiêu
+      description: Giải quyết vấn đề gì? Liên quan user story / yêu cầu nào trong docs/requirements.md?
+      placeholder: "Liên quan: FR-05, US-03"
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Việc cần làm
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Tiêu chí hoàn thành
+      value: |
+        - [ ] Có unit test
+        - [ ] CI xanh
+        - [ ] Cập nhật tài liệu và CHANGELOG
