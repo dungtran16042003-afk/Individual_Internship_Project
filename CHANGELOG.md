@@ -10,7 +10,8 @@ Mọi thay đổi đáng chú ý của dự án được ghi tại đây.
 - Quy trình Git: GitHub Flow, mẫu Pull Request và issue, mẫu commit message, cấu hình pre-commit, bảo vệ nhánh `main`.
 - Nghiên cứu chọn đề tài qua 3 vòng; nghiên cứu sâu đề tài đã chốt, NPC TestLab (`docs/research/`).
 - Đặc tả yêu cầu, kiến trúc (Clean Architecture, SOLID, 10 design pattern), mindmap top-down, kế hoạch 14 ngày.
-- Nhật ký quyết định ADR-001 → ADR-007.
+- Nhật ký quyết định ADR-001 → ADR-008.
+- Thiết kế demo (`demo/`): kịch bản từng cảnh, dàn ý slide, kế hoạch quay video; yêu cầu Hỏi thử NPC và Phát lại run (FR-19, FR-20).
 
 ### Changed
 

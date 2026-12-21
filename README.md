@@ -35,6 +35,7 @@ flowchart LR
 - Chấm theo chuỗi: hợp đồng JSON → hành động hợp lệ → lộ trực tiếp → câu dự phòng → LLM giám khảo (lộ ngầm, bịa sự kiện).
 - Chạy lặp N lần; so sánh hai phiên bản NPC để bắt hồi quy.
 - Dùng qua CLI, giao diện web, hoặc GitHub Action trong CI.
+- Chế độ demo: hỏi thử NPC trong một kịch bản có sẵn và phát lại run đã lưu, vào thẳng hội thoại mà không phải chơi cả ván.
 
 Về bảo mật, công cụ kiểm các rủi ro trong OWASP Top 10 for LLM 2025: prompt injection (LLM01), lộ thông tin nhạy cảm (LLM02), lộ system prompt (LLM07).
 
@@ -71,7 +72,8 @@ Sơ đồ, đường dẫn file và lý do chi tiết: [docs/architecture.md](do
 | Nền tảng | Ngày 1 · 21/12/2026 | Đề tài, đặc tả, kiến trúc, mindmap, kế hoạch, quy trình Git |
 | MVP v0.1.0 | Ngày 7 · 27/12/2026 | Một lệnh CLI chạy suite trên NPC Ma Sói, chấm luật, lưu kết quả |
 | Demo trên web | Ngày 11 · 31/12/2026 | Toàn bộ luồng chạy trên giao diện web |
-| v1.0.0 | Ngày 14 · 03/01/2027 | Số liệu thật v1 → v2, README, slide |
+| Sẵn sàng quay demo | Ngày 12 · 01/01/2027 | Hỏi thử NPC, phát lại run, suite demo |
+| v1.0.0 | Ngày 14 · 03/01/2027 | Số liệu thật v1 → v2, video demo, slide |
 
 Kế hoạch từng ngày: [docs/plan.md](docs/plan.md). Mỗi ngày có một issue trên tab **Issues**, gom theo milestone tuần.
 
@@ -83,6 +85,7 @@ Kế hoạch từng ngày: [docs/plan.md](docs/plan.md). Mỗi ngày có một i
 | [docs/architecture.md](docs/architecture.md) | Kiến trúc, SOLID, design pattern, mô hình dữ liệu, chiến lược kiểm thử |
 | [docs/plan.md](docs/plan.md) | Kế hoạch 14 ngày và bảng theo dõi tiến độ |
 | [docs/mindmap/](docs/mindmap/README.md) | Mindmap top-down (XMind và Mermaid) |
+| [demo/](demo/README.md) | Kịch bản demo, dàn ý slide, kế hoạch quay video |
 | [docs/decisions.md](docs/decisions.md) | Nhật ký quyết định (ADR) |
 | [docs/research/](docs/research/01-topic-research.md) | Nghiên cứu chọn đề tài: 3 vòng, 7 tài liệu |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Quy trình Git: nhánh, commit, Pull Request, label, milestone |
@@ -102,6 +105,7 @@ GitHub Flow: issue → nhánh → commit nhỏ theo Conventional Commits → Pul
 ├── .github/                 # mẫu Pull Request và issue
 ├── .pre-commit-config.yaml  # kiểm tra tự động trước khi commit
 ├── .gitmessage              # mẫu commit message
+├── demo/                    # kịch bản demo, slide, dữ liệu demo
 └── docs/
     ├── requirements.md
     ├── architecture.md
