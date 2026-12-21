@@ -80,7 +80,7 @@
 - `docker-compose.yml` chạy MongoDB
 - GitHub Actions CI: ruff → mypy → pytest; đặt CI làm điều kiện merge vào `main`
 - Cài pre-commit; một test smoke chạy xanh
-- **Chỉ khi nhóm đã đồng ý (câu hỏi Q2):** fork game, clone ra thư mục riêng; spike gọi `answer()` ở chế độ fake qua subprocess; ghi kết quả vào ADR-003. Chưa có đồng ý thì làm khung và CI trước, dời spike sang Ngày 3
+- Fork game (nhóm đã đồng ý ngày 21/12, câu hỏi Q2), clone ra thư mục riêng; spike gọi `answer()` ở chế độ fake qua subprocess; ghi kết quả vào ADR-003
 
 **Hoàn thành khi:** CI xanh trên PR; spike nhận được JSON trả lời từ NPC.
 
@@ -263,7 +263,7 @@ Không cắt: adapter, chấm luật, phát hiện câu dự phòng, CLI, báo c
 | Rủi ro | Phát hiện khi | Xử lý |
 |---|---|---|
 | Không gọi được NPC qua subprocess | Spike Ngày 2 | HTTP shim (FR-17) hoặc NPC tự viết tối giản; lõi không đổi |
-| Nhóm chưa đồng ý dùng game | Trước Ngày 3 | NPC tự viết tối giản, dùng cùng interface `Target` |
+| Nhóm chưa đồng ý dùng game | Đã xử lý 21/12: nhóm đồng ý | Dự phòng: NPC tự viết tối giản, dùng cùng interface `Target` |
 | Chưa có quyết định về API LLM | Trước Ngày 5 | Dùng `FakeLLM` hoặc model local; interface `LLMClient` không đổi |
 | NPC trả lời khác khi quay demo | Ngày 14 | Quay nhiều lần; cảnh cần kết quả chắc chắn dùng phát lại |
 | Một ngày không xong | Cuối ngày issue còn việc | Theo nguyên tắc 5 |
@@ -274,7 +274,7 @@ Trạng thái: ✅ xong · 🔄 đang làm · ⏳ chưa bắt đầu.
 
 | Ngày | Issue | Trạng thái | Ghi chú |
 |---|---|---|---|
-| 1 | #1 | 🔄 | Tài liệu và quy trình Git xong (PR #13, #16, #17); chờ ảnh mindmap, ý kiến của nhóm và mentor |
+| 1 | #1 | 🔄 | Tài liệu và quy trình Git xong (PR #13, #16, #17, #18, #19); nhóm đã đồng ý; chờ ảnh mindmap và ý kiến mentor |
 | 2 | #2 | ⏳ | |
 | 3 | #3 | ⏳ | |
 | 4 | #4 | ⏳ | |

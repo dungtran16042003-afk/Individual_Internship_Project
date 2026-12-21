@@ -6,7 +6,7 @@ Mỗi quyết định quan trọng ghi lại: bối cảnh, quyết định, lý
 |---|---|---|---|
 | 001 | Quy ước làm việc | 20/12/2026 | Thay thế bởi 006 |
 | 002 | Chốt đề tài S1 — NPC TestLab | 21/12/2026 | Đã chốt |
-| 003 | NPC Ma Sói là target đầu tiên, dùng qua fork và adapter | 21/12/2026 | Đã chốt, chờ nhóm đồng ý |
+| 003 | NPC Ma Sói là target đầu tiên, dùng qua fork và adapter | 21/12/2026 | Đã chốt, nhóm đã đồng ý |
 | 004 | Lưu trữ bằng MongoDB | 21/12/2026 | Đã chốt |
 | 005 | Giao diện: CLI Typer và web Streamlit, chưa làm REST API | 21/12/2026 | Đã chốt |
 | 006 | Quy trình Git | 21/12/2026 | Đã chốt |
@@ -40,7 +40,7 @@ Mỗi quyết định quan trọng ghi lại: bối cảnh, quyết định, lý
   - Không đưa code của game vào repo này. Chỉ nhập 21 ca test nếu nhóm đồng ý, và có ghi nguồn.
   - Báo nhóm trước khi dùng; ghi nguồn trong README.
 - **Lý do:** không phải tự làm game (tiết kiệm vài ngày); pain point là thật; adapter tách biệt nên đổi sang target khác không ảnh hưởng lõi.
-- **Hệ quả:** phụ thuộc sự đồng ý của nhóm (rủi ro R1). Phương án thay thế: NPC tự viết tối giản, dùng cùng interface `Target`.
+- **Hệ quả:** nhóm đã đồng ý cho dùng game qua bản fork (21/12/2026), rủi ro R1 đã xử lý; việc nhập 21 ca test cần xác nhận riêng. Phương án thay thế vẫn giữ: NPC tự viết tối giản, dùng cùng interface `Target`.
 
 ## ADR-004 — Lưu trữ bằng MongoDB
 

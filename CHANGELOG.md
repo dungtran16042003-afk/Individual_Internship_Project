@@ -16,6 +16,7 @@ Mọi thay đổi đáng chú ý của dự án được ghi tại đây.
 ### Changed
 
 - Viết lại README cho NPC TestLab.
+- ADR-003, Q2, R1: nhóm hackathon đã đồng ý cho dùng game qua bản fork; spike gọi NPC ở Ngày 2 không còn phải chờ.
 
 ### Removed
 
