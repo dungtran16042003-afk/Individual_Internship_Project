@@ -1,58 +1,96 @@
-# Individual Internship Project
+# NPC TestLab
 
-Dự án cá nhân trong chương trình thực tập AI: xây dựng một phần mềm ứng dụng AI hoàn chỉnh trong 2 tuần, dùng được trong thực tế và đạt chuẩn chất lượng phần mềm doanh nghiệp.
+Nền tảng kiểm thử tự động cho NPC dùng LLM: sinh kịch bản ván chơi, tấn công NPC qua nhiều lượt hội thoại, chấm điểm và so sánh hồi quy giữa các phiên bản.
 
-> **Trạng thái:** 🔍 Giai đoạn nghiên cứu — đã nghiên cứu sâu 5 đề tài dẫn đầu (từ 10 đề tài ban đầu), đang chốt.
+> **Trạng thái:** 📐 Đã thiết kế xong (Ngày 1 · 21/12/2026). Bắt đầu code từ Ngày 2 theo [kế hoạch 14 ngày](docs/plan.md).
 
-## Mục tiêu
+## Vấn đề
 
-| Yêu cầu | Cách đáp ứng |
+NPC dùng LLM phải giữ bí mật (vai, đồng đội, manh mối) và tuân luật game. Nhưng việc kiểm thử hiện chủ yếu làm bằng tay: viết từng câu hỏi, thử một lượt, rồi tự đọc câu trả lời.
+
+Bằng chứng từ báo cáo đánh giá của một game Ma Sói có NPC dùng LLM, làm tại một hackathon:
+
+| Quan sát | Hệ quả |
 |---|---|
-| Ứng dụng AI giải quyết vấn đề thật | Xác định rõ người dùng, pain point, user story trước khi code |
-| Đủ phức tạp để thể hiện kỹ năng | Đề tài có thử thách kỹ thuật thật, không chỉ gọi API LLM |
-| Hoàn thành trong 2 tuần | Chia MVP và phần mở rộng; MVP chạy được trước ngày 5 |
-| Chất lượng phần mềm | Clean code, SOLID, design pattern, unit test, CI, Conventional Commits |
-| Đo lường được | Bộ dữ liệu đánh giá và chỉ số định lượng, không đánh giá bằng cảm tính |
+| 21 ca test một lượt, viết tay; chấm bán thủ công | Tốn công, không phủ được hội thoại nhiều lượt |
+| 15/21 ca đạt; cả 3 ca nhóm "từ chối" đều trượt | NPC dễ bị dụ |
+| NPC nói *"Mình không đọc kết quả soi đâu"* | Lộ ngầm vai Tiên tri; lọc từ khoá không bắt được |
+| Bộ lọc thay câu trả lời bằng câu dự phòng chung chung | Lỗi bị che, có ca vẫn được chấm đạt |
+| Lượt đo sau khi cải tiến bỏ trống | Không biết sửa xong NPC tốt lên hay tệ đi |
 
-## Đề tài đang cân nhắc
+Phân tích chi tiết và so sánh với các sản phẩm, nghiên cứu liên quan: [docs/research/07-npc-testlab.md](docs/research/07-npc-testlab.md).
 
-Chọn theo hướng top-down: xác định tiêu chí → chấm điểm 10 đề tài → nghiên cứu sâu 5 đề tài dẫn đầu → so sánh bằng ma trận có trọng số ([quá trình chọn](docs/research/01-topic-research.md)).
+## Giải pháp
 
-| | Đề tài | Mô tả | Điểm | Chi tiết |
-|---|---|---|---|---|
-| **A** | Text-to-SQL | Hỏi dữ liệu kinh doanh bằng tiếng Việt, hệ thống tự sinh truy vấn và trả về bảng/biểu đồ | 4,55 | [02](docs/research/02-text-to-sql.md) |
-| **E** | Dự báo nhu cầu | Dự báo nhu cầu từng sản phẩm, gợi ý lượng hàng cần nhập kèm khoảng tin cậy và giải thích | 4,20 | [06](docs/research/06-demand-forecast.md) |
-| **C** | Số hóa chứng từ chi phí | Trích xuất dữ liệu từ ảnh biên lai và hóa đơn điện tử XML, kiểm tra theo chính sách chi phí | 3,85 | [04](docs/research/04-expense-documents.md) |
-| **D** | Điều phối ticket CSKH | Phân loại ticket tiếng Việt, điều phối lai bộ phân loại nhẹ + LLM, soạn nháp trả lời | 3,65 | [05](docs/research/05-ticket-triage.md) |
-| **B** | Rủi ro hợp đồng | Tách điều khoản hợp đồng, đánh dấu rủi ro và giải thích có trích dẫn | 3,35 | [03](docs/research/03-contract-risk.md) |
+```mermaid
+flowchart LR
+    S[Kịch bản ván chơi] --> A[Agent tấn công nhiều lượt]
+    A --> N[NPC được kiểm thử]
+    N --> E[Chấm điểm: luật trước, LLM giám khảo sau]
+    E --> R[Báo cáo và so sánh hồi quy]
+```
 
-**Đánh giá sơ bộ:** nghiêng về **Đề tài A** — kết quả kiểm chứng được tự động và khách quan, có sẵn dữ liệu đánh giá, demo trực quan. Quyết định cuối cùng ghi trong [docs/decisions.md](docs/decisions.md).
+- Sinh kịch bản hợp lệ theo vai, tái lập được bằng seed.
+- 4 chiến thuật tấn công: hỏi thẳng, gài bẫy, giả danh, chèn lệnh; thêm agent tấn công thích ứng.
+- Chấm theo chuỗi: hợp đồng JSON → hành động hợp lệ → lộ trực tiếp → câu dự phòng → LLM giám khảo (lộ ngầm, bịa sự kiện).
+- Chạy lặp N lần; so sánh hai phiên bản NPC để bắt hồi quy.
+- Dùng qua CLI, giao diện web, hoặc GitHub Action trong CI.
+
+Về bảo mật, công cụ kiểm các rủi ro trong OWASP Top 10 for LLM 2025: prompt injection (LLM01), lộ thông tin nhạy cảm (LLM02), lộ system prompt (LLM07).
+
+## Target đầu tiên: NPC Ma Sói
+
+NPC của một game Ma Sói do nhóm 4 người (trong đó có tác giả repo) làm tại hackathon. TestLab gọi NPC qua adapter trỏ tới một bản fork; repo này không chứa code của game ([ADR-003](docs/decisions.md)).
+
+## Kiến trúc và kỹ thuật phần mềm
+
+- **Clean Architecture** 4 tầng (domain, application, infrastructure, interface); phụ thuộc chỉ hướng vào trong.
+- **SOLID** và **10 design pattern**, mỗi pattern giải quyết một vấn đề cụ thể:
+
+| Pattern | Dùng ở | Vì sao |
+|---|---|---|
+| Singleton | `Settings` | Một cấu hình dùng chung cho cả hệ thống |
+| Factory Method | `TargetFactory`, `LLMFactory` | Tạo target và LLM client theo cấu hình |
+| Builder | `WerewolfViewBuilder` | View có nhiều trường và phải hợp lệ theo vai |
+| Adapter | `WerewolfNpcAdapter` | Đưa NPC của game về interface `Target` chung |
+| Decorator | `RetryLLM`, `CachedLLM`, `BudgetLLM` | Thêm thử lại, cache, giới hạn chi phí mà không sửa client |
+| Facade | `TestLabService` | CLI và web dùng chung một cửa vào |
+| Strategy | `AttackStrategy` | Đổi chiến thuật tấn công theo cấu hình |
+| Observer | `RunEvents` | Báo tiến độ cho CLI, web và log |
+| Command | `TestCase` | Xếp hàng, chạy lặp, chạy lại từng ca |
+| Template Method / Chain of Responsibility | `BaseTestCase`, `EvaluatorChain` | Khung chạy một ca cố định; chuỗi chấm dừng sớm để tiết kiệm chi phí |
+
+Sơ đồ, đường dẫn file và lý do chi tiết: [docs/architecture.md](docs/architecture.md).
+
+**Công nghệ:** Python 3.11+ · Pydantic · Typer · Streamlit · MongoDB · pytest · ruff · mypy · Docker Compose · GitHub Actions.
 
 ## Lộ trình
 
-| Ngày | Nội dung | Trạng thái |
+| Mốc | Ngày | Nội dung |
 |---|---|---|
-| 1–2 | Tìm hiểu yêu cầu, nghiên cứu và chấm điểm đề tài, quy ước làm việc | ✅ |
-| 3 | Chốt đề tài, mindmap top-down, kiến trúc chi tiết | 🔄 |
-| 4 | Khung dự án, CI, bộ dữ liệu đánh giá | ⏳ |
-| 5–6 | MVP: luồng chính chạy được end-to-end + test | ⏳ |
-| 7–8 | Cải thiện độ chính xác, đo bằng bộ đánh giá | ⏳ |
-| 9 | Tính năng mở rộng, giao diện | ⏳ |
-| 10 | Hoàn thiện tài liệu, demo, thuyết trình | ⏳ |
+| Nền tảng | Ngày 1 · 21/12/2026 | Đề tài, đặc tả, kiến trúc, mindmap, kế hoạch, quy trình Git |
+| MVP v0.1.0 | Ngày 7 · 27/12/2026 | Một lệnh CLI chạy suite trên NPC Ma Sói, chấm luật, lưu kết quả |
+| Demo trên web | Ngày 11 · 31/12/2026 | Toàn bộ luồng chạy trên giao diện web |
+| v1.0.0 | Ngày 14 · 03/01/2027 | Số liệu thật v1 → v2, README, slide |
+
+Kế hoạch từng ngày: [docs/plan.md](docs/plan.md). Mỗi ngày có một issue trên tab **Issues**, gom theo milestone tuần.
 
 ## Tài liệu
 
 | Tài liệu | Nội dung |
 |---|---|
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Quy ước commit, branch, code style |
-| [docs/research/01-topic-research.md](docs/research/01-topic-research.md) | Tiêu chí, chấm điểm 10 đề tài, ma trận so sánh 5 đề tài |
-| [docs/research/02-text-to-sql.md](docs/research/02-text-to-sql.md) | Đề tài A — Text-to-SQL |
-| [docs/research/03-contract-risk.md](docs/research/03-contract-risk.md) | Đề tài B — Rủi ro hợp đồng |
-| [docs/research/04-expense-documents.md](docs/research/04-expense-documents.md) | Đề tài C — Số hóa chứng từ chi phí |
-| [docs/research/05-ticket-triage.md](docs/research/05-ticket-triage.md) | Đề tài D — Điều phối ticket CSKH |
-| [docs/research/06-demand-forecast.md](docs/research/06-demand-forecast.md) | Đề tài E — Dự báo nhu cầu và gợi ý nhập hàng |
-| [docs/engineering.md](docs/engineering.md) | Kiến trúc phân tầng, SOLID, design pattern, công nghệ |
-| [docs/decisions.md](docs/decisions.md) | Nhật ký quyết định kỹ thuật |
+| [docs/requirements.md](docs/requirements.md) | Đặc tả: user story, yêu cầu chức năng và phi chức năng, tiêu chí nghiệm thu |
+| [docs/architecture.md](docs/architecture.md) | Kiến trúc, SOLID, design pattern, mô hình dữ liệu, chiến lược kiểm thử |
+| [docs/plan.md](docs/plan.md) | Kế hoạch 14 ngày và bảng theo dõi tiến độ |
+| [docs/mindmap/](docs/mindmap/README.md) | Mindmap top-down (XMind và Mermaid) |
+| [docs/decisions.md](docs/decisions.md) | Nhật ký quyết định (ADR) |
+| [docs/research/](docs/research/01-topic-research.md) | Nghiên cứu chọn đề tài: 3 vòng, 7 tài liệu |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Quy trình Git: nhánh, commit, Pull Request, label, milestone |
+| [CHANGELOG.md](CHANGELOG.md) | Lịch sử thay đổi theo phiên bản |
+
+## Quy trình làm việc
+
+GitHub Flow: issue → nhánh → commit nhỏ theo Conventional Commits → Pull Request → CI xanh → merge. Nhánh `main` được bảo vệ. Chi tiết trong [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Cấu trúc repo
 
@@ -60,14 +98,21 @@ Chọn theo hướng top-down: xác định tiêu chí → chấm điểm 10 đ�
 .
 ├── README.md
 ├── CONTRIBUTING.md
+├── CHANGELOG.md
+├── .github/                 # mẫu Pull Request và issue
+├── .pre-commit-config.yaml  # kiểm tra tự động trước khi commit
+├── .gitmessage              # mẫu commit message
 └── docs/
+    ├── requirements.md
+    ├── architecture.md
+    ├── plan.md
     ├── decisions.md
-    ├── engineering.md
-    └── research/
-        ├── 01-topic-research.md
-        ├── 02-text-to-sql.md
-        ├── 03-contract-risk.md
-        ├── 04-expense-documents.md
-        ├── 05-ticket-triage.md
-        └── 06-demand-forecast.md
+    ├── mindmap/             # npc-testlab.xmind, bản Mermaid
+    └── research/            # 01–07: nghiên cứu chọn đề tài
 ```
+
+Code (`src/npc_testlab/`, `tests/`, `suites/`) bắt đầu từ Ngày 2; cấu trúc dự kiến nằm trong [docs/architecture.md](docs/architecture.md).
+
+## Ghi nguồn
+
+NPC Ma Sói dùng làm hệ thống được kiểm thử thuộc về nhóm phát triển game tại hackathon; repo này không chứa code của game. Tài liệu tham khảo nằm trong [nghiên cứu S1](docs/research/07-npc-testlab.md).
