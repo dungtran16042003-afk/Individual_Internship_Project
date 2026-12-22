@@ -7,8 +7,11 @@ Tài liệu này là "luật" của dự án: mọi thay đổi đều đi theo 
 ```bash
 git config commit.template .gitmessage   # mẫu commit message
 git config pull.ff only                  # pull không tạo merge commit thừa
-pip install pre-commit
+python -m venv .venv                     # rồi kích hoạt venv
+pip install -e ".[dev]"                  # code + ruff, mypy, pytest, pre-commit
 pre-commit install                       # cài hook pre-commit và commit-msg
+cp .env.example .env                     # điền đường dẫn bản fork của game (ADR-003)
+docker compose up -d                     # MongoDB
 ```
 
 Hook sẽ tự: chặn commit thẳng vào `main`, chạy `ruff`, kiểm tra YAML/TOML, chặn file lớn và private key, kiểm tra commit message đúng chuẩn.

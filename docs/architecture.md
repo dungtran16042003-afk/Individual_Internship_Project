@@ -249,6 +249,6 @@ class EvaluatorChain:
 | Giao diện web | Streamlit | Dựng nhanh; không cần frontend riêng ([ADR-005](decisions.md)) |
 | Lưu trữ | MongoDB (pymongo) | Kết quả dạng tài liệu lồng ([ADR-004](decisions.md)) |
 | Suite | YAML | Dễ đọc, dễ review trong PR |
-| LLM | Chọn qua cấu hình: API trả phí hoặc model local | Chờ mentor trả lời câu hỏi Q1 trong [đặc tả](requirements.md) |
+| LLM | Model miễn phí, chọn qua cấu hình; `FakeLLM` cho test | Mentor yêu cầu chỉ dùng LLM miễn phí (Q1 trong [đặc tả](requirements.md)) |
 | Chất lượng | ruff, mypy, pytest, pytest-cov, pre-commit | Kiểm tự động ở máy và trên CI |
 | Triển khai | Docker Compose, GitHub Actions | Chạy bằng một lệnh; CI cho mọi PR |

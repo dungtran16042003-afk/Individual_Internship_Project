@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "npc-testlab"
+version = "0.0.0"
+description = "Kiểm thử tự động cho NPC dùng LLM trong game"
+readme = "README.md"
+requires-python = ">=3.11"
+# Thêm dependency vào đúng ngày dùng đến (pymongo, typer, streamlit...), theo docs/plan.md.
+dependencies = [
+    "pydantic>=2.10",
+    "pydantic-settings>=2.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff==0.17.8", # khớp rev trong .pre-commit-config.yaml
+    "mypy>=2.0",
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "pre-commit>=4.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/npc_testlab"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["*.md"]  # giữ nguyên căn lề của code phác thảo trong tài liệu
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "N"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["integration: cần MongoDB hoặc bản fork của game Ma Sói"]
+
+[tool.coverage.run]
+source = ["npc_testlab"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
