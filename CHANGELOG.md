@@ -16,6 +16,8 @@ Mọi thay đổi đáng chú ý của dự án được ghi tại đây.
 - Khung code `src/npc_testlab/` theo tầng, `tests/`, `suites/`; `pyproject.toml` (ruff, mypy strict, pytest, coverage).
 - `Settings` đọc `.env` (Singleton), `.env.example`; `docker-compose.yml` chạy MongoDB.
 - CI GitHub Actions (ruff → mypy → pytest) cho mọi PR; CI là điều kiện bắt buộc để merge vào `main`.
+- Domain model Pydantic (`View`, `NpcReply`, `Conversation`, `Run`...) và port Protocol (`Target`, `LLMClient`, `AttackStrategy`, `Evaluator`, `RunRepository`).
+- `WerewolfNpcAdapter`: gọi NPC Ma Sói qua subprocess có timeout, parse JSON hai lớp, đánh dấu câu dự phòng, báo `TargetError` khi quá giờ, lỗi hoặc output hỏng (FR-02).
 
 ### Changed
 
@@ -32,4 +34,5 @@ Mọi thay đổi đáng chú ý của dự án được ghi tại đây.
 
 ### Fixed
 
+- Biến để trống trong `.env` (như `.env.example`) dùng giá trị mặc định; trước đây `WEREWOLF_REPO_PATH=` thành `.` nên test tích hợp không tự bỏ qua.
 - Sơ đồ Mermaid bị cắt chữ trên GitHub: chia nhãn dài thành các dòng ngắn (README, kiến trúc, mindmap).
