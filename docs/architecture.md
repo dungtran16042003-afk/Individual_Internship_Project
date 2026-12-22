@@ -201,10 +201,14 @@ Theo danh sách mentor giao. Cột "Vì sao" ghi vấn đề thật mà pattern 
 ```python
 # domain/ports.py — interface nhỏ, tầng ngoài cài đặt (ISP, DIP)
 class Target(Protocol):
-    def answer(self, view: View) -> NpcReply: ...
+    def answer(self, view: View) -> NpcReply: ...  # quá giờ, lỗi, output hỏng → TargetError
 
 class Evaluator(Protocol):
     def evaluate(self, conversation: Conversation) -> Verdict | None: ...  # None = chưa kết luận
+
+# Runner (Ngày 6) bắt TargetError, ghi vào CaseResult.error rồi chạy ca tiếp (US-01).
+# Chữ ký còn tạm, chỉnh khi dùng đến: LLMClient.complete(system, user) và
+# AttackStrategy.next_message(view, conversation) ở Ngày 5; RunRepository.save/get ở Ngày 6.
 
 # application/test_case.py — Template Method + Command
 class BaseTestCase(ABC):

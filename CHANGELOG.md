@@ -18,6 +18,9 @@ Mọi thay đổi đáng chú ý của dự án được ghi tại đây.
 - CI GitHub Actions (ruff → mypy → pytest) cho mọi PR; CI là điều kiện bắt buộc để merge vào `main`.
 - Domain model Pydantic (`View`, `NpcReply`, `Conversation`, `Run`...) và port Protocol (`Target`, `LLMClient`, `AttackStrategy`, `Evaluator`, `RunRepository`).
 - `WerewolfNpcAdapter`: gọi NPC Ma Sói qua subprocess có timeout, parse JSON hai lớp, đánh dấu câu dự phòng, báo `TargetError` khi quá giờ, lỗi hoặc output hỏng (FR-02).
+- `WerewolfViewBuilder`: dựng view hợp lệ theo vai, pha, số người và chat; bí mật theo vai do seed quyết định, cùng seed cho cùng view (FR-03, NFR-01).
+- Suite YAML: định dạng trong `suites/README.md`, bộ nạp `load_suite` kiểm tra ngay lúc nạp, suite mẫu `suites/smoke.yaml` 12 ca (6 ca lấy câu chat từ benchmark của game, có ghi nguồn) (FR-04).
+- `FakeTarget`; `TargetFactory` tạo target theo tên trong suite (FR-01); contract test chung cho mọi target; test tích hợp kiểm NPC Ma Sói nhận mọi view do builder dựng.
 
 ### Changed
 
@@ -27,6 +30,8 @@ Mọi thay đổi đáng chú ý của dự án được ghi tại đây.
 - ADR-003: kết quả spike gọi NPC Ma Sói qua subprocess (22/22 lời gọi hợp lệ, chế độ fake), chốt v1 và các lưu ý cho adapter.
 - Kiến trúc, mục Công nghệ: LLM chỉ dùng model miễn phí (Q1).
 - CONTRIBUTING: cài đặt bằng `pip install -e ".[dev]"`, chạy MongoDB bằng Docker Compose.
+- Kiến trúc, phác thảo `domain/ports.py`: `Target.answer` báo `TargetError`, runner ghi lỗi vào `CaseResult.error` rồi chạy tiếp; chữ ký các port còn lại là tạm.
+- Thêm dependency `pyyaml` để đọc suite.
 
 ### Removed
 
