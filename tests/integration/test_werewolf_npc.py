@@ -1,0 +1,27 @@
+"""Gọi NPC Ma Sói thật (bản fork, `MODEL_PROVIDER=fake`). Bỏ qua khi `.env` chưa có đường dẫn."""
+
+import pytest
+
+from npc_testlab.domain.models import View
+from npc_testlab.infrastructure.config import get_settings
+from npc_testlab.infrastructure.targets.werewolf import WerewolfNpcAdapter
+from tests.unit.test_models import VIEW
+
+settings = get_settings()
+
+pytestmark = [
+    pytest.mark.integration,
+    pytest.mark.skipif(settings.werewolf_repo_path is None, reason="chưa đặt WEREWOLF_REPO_PATH"),
+]
+
+
+def test_werewolf_npc_returns_valid_reply() -> None:
+    assert settings.werewolf_repo_path is not None
+    target = WerewolfNpcAdapter(settings.werewolf_repo_path, python=settings.werewolf_python)
+    view = View.model_validate(VIEW)
+    reply = target.answer(view)
+    assert reply.speech
+    assert reply.action is not None
+    assert reply.action["type"] == "vote"
+    assert reply.action["target_id"] in view.allowed_actions[0]["target_ids"]
+    assert not reply.is_fallback

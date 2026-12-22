@@ -276,7 +276,7 @@ Trạng thái: ✅ xong · 🔄 đang làm · ⏳ chưa bắt đầu.
 |---|---|---|---|
 | 1 | #1 | ✅ | Tài liệu và quy trình Git xong (PR #13, #16–#22); nhóm đã đồng ý; mentor đã trả lời Q1, Q3 |
 | 2 | #2 | ✅ | Khung code, CI bắt buộc khi merge, MongoDB chạy bằng Compose; spike gọi NPC đạt 22/22 (PR #23) |
-| 3 | #3 | ⏳ | |
+| 3 | #3 | ✅ | Domain model, 5 port, `WerewolfNpcAdapter`; test tích hợp nhận `NpcReply` hợp lệ từ NPC Ma Sói (fake) |
 | 4 | #4 | ⏳ | |
 | 5 | #5 | ⏳ | |
 | 6 | #6 | ⏳ | |
