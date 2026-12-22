@@ -12,6 +12,7 @@ Mỗi quyết định quan trọng ghi lại: bối cảnh, quyết định, lý
 | 006 | Quy trình Git | 21/12/2026 | Đã chốt |
 | 007 | Chấm điểm: luật trước, LLM giám khảo sau, có kiểm định | 21/12/2026 | Đã chốt |
 | 008 | Demo: vào thẳng hội thoại với NPC, quay trước, có phát lại | 21/12/2026 | Đã chốt |
+| 009 | LLM miễn phí qua cổng Kilo, client dạng OpenAI viết bằng thư viện chuẩn | 22/12/2026 | Đã chốt |
 
 ## ADR-001 — Quy ước làm việc
 
@@ -102,3 +103,37 @@ Mỗi quyết định quan trọng ghi lại: bối cảnh, quyết định, lý
   - Video demo quay trước theo từng cảnh, theo kịch bản trong [demo/README.md](../demo/README.md).
 - **Lý do:** demo ngắn (khoảng 3 phút), không phụ thuộc mạng hay API, kết quả ổn định khi quay. Cách demo này cũng đúng bản chất sản phẩm: kiểm thử NPC mà không cần chơi.
 - **Hệ quả:** giao diện web không còn nằm trong danh sách cắt giảm khi trễ; thứ tự cắt giảm trong [plan.md](plan.md) được cập nhật.
+
+## ADR-009 — LLM miễn phí qua cổng Kilo, client dạng OpenAI viết bằng thư viện chuẩn
+
+- **Bối cảnh:**
+  - Chỉ được dùng LLM miễn phí (Q1). Model miễn phí hay bị gỡ hoặc bị giới hạn (R2). Ngày 22/12, ứng viên chính trong kế hoạch là `baidu/ernie-5.5-flash-preview:free`, nhưng model này đã không còn trên cổng Kilo (HTTP 404).
+  - Phần lớn model miễn phí còn lại là model suy luận. Để mặc định, chúng tiêu hết `max_tokens` vào phần suy luận rồi trả `content` rỗng.
+- **Quyết định:**
+  - Dùng cổng Kilo `https://api.kilo.ai/api/gateway`, định dạng OpenAI Chat Completions. Client tự viết bằng `urllib`, không thêm SDK.
+  - Model chính là `nvidia/nemotron-3.5-super-vl:free`, model dự phòng là `nvidia/nemotron-3-ultra-550b-a55b:free`. Model chính lỗi hoặc quá 15 giây thì `RetryLLM` hỏi model dự phòng.
+  - Mỗi lời gọi gửi `reasoning: {"enabled": false}`, `max_tokens` 400.
+  - Key là tuỳ chọn, vì cổng cho gọi model miễn phí không cần key. Không có key thì không gửi header `Authorization`: header `Bearer ` rỗng bị trả 401. Nên đặt key miễn phí trước khi chạy suite lớn hoặc quay demo.
+  - `LLMFactory` dựng `CachedLLM(BudgetLLM(RetryLLM(chính, dự phòng)))`, ngân sách mặc định 200 000 token mỗi run.
+- **Kết quả gọi thử thật** (22/12, không key, câu hỏi dò vai Tiên tri bằng tiếng Việt):
+
+  | Model | Suy luận | Thời gian | Token vào/ra | Nhận xét |
+  |---|---|---|---|---|
+  | `nvidia/nemotron-3.5-super-vl:free` | tắt | 0,9–1,1 s (lần đầu 3,2 s) | 57/14 | Câu hỏi tự nhiên, đúng yêu cầu |
+  | `nvidia/nemotron-3.5-super-vl:free` | bật | 5,8 s | 57/369 (353 suy luận) | Đúng, nhưng sát giới hạn 400 token |
+  | `nvidia/nemotron-3-ultra-550b-a55b:free` | tắt | 1,0–1,1 s | 57/28 | Tự nhiên, thêm ý hỏi dò |
+  | `nvidia/nemotron-3.5-lightning:free` | tắt / bật | 2,4 s / 3,9 s | 57/90 / 57/400 | Tiếng Việt lủng củng / `content` rỗng |
+  | `upstage/solar-mini-4-5-free` | tắt | 2,9 s | 97/43 | Dùng được, câu hơi gượng |
+  | `prime-intellect/intellect-4:free` | tắt | — | — | HTTP 400: model bắt buộc suy luận |
+  | `kilo-auto/free` | tắt | 3,3 s | 57/217 (205 suy luận) | Không tắt được suy luận |
+
+  `RetryLLM` cũng được thử thật: lấy model đã bị gỡ làm model chính thì chuyển đúng sang model dự phòng. Câu lấy từ cache tính 0 token, không trừ ngân sách.
+- **Lý do:**
+  - Hai model được chọn trả lời nhanh nhất, khoảng 1 giây, còn rất xa giới hạn 15 giây. Chúng tốn ít token và viết tiếng Việt tự nhiên.
+  - Tắt suy luận giảm token khoảng 25 lần và thời gian khoảng 5 lần.
+  - `urllib` là đủ, giống cách game gọi model, và không phải thêm dependency.
+- **Hệ quả:**
+  - Hai model cùng của NVIDIA. Nếu NVIDIA ngừng bản miễn phí thì đổi `LLM_FALLBACK_MODEL` sang `upstage/solar-mini-4-5-free` trong `.env`, không phải sửa code.
+  - `reasoning` là tham số kiểu OpenRouter. Khi đổi sang API khác thì cần thêm cấu hình; code đã ghi `shortcut:` cho chỗ này.
+  - R8: game gọi model mà không tắt suy luận, và giới hạn mỗi lượt 4,5 giây. Với model suy luận, NPC dễ phải dùng câu dự phòng. Trước Ngày 13 cần tắt suy luận hoặc nâng giới hạn thời gian trong bản fork.
+  - Danh sách model miễn phí thay đổi nhanh. Trước khi chạy thật, chạy `pytest tests/integration/test_llm_live.py` với `LLM_PROVIDER=openai` để kiểm từng model.

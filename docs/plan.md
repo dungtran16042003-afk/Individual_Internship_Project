@@ -278,7 +278,7 @@ Trạng thái: ✅ xong · 🔄 đang làm · ⏳ chưa bắt đầu.
 | 2 | #2 | ✅ | Khung code, CI bắt buộc khi merge, MongoDB chạy bằng Compose; spike gọi NPC đạt 22/22 (PR #23) |
 | 3 | #3 | ✅ | Domain model, 5 port, `WerewolfNpcAdapter`; test tích hợp nhận `NpcReply` hợp lệ từ NPC Ma Sói (fake) |
 | 4 | #4 | ✅ | `FakeTarget`, `TargetFactory`, contract test chung; `WerewolfViewBuilder` dựng view mọi vai có bí mật, tái lập bằng seed; suite YAML và 12 ca mẫu (PR #25) |
-| 5 | #5 | ⏳ | |
+| 5 | #5 | ✅ | LLM client dạng OpenAI, decorator Retry/Cache/Budget xếp chồng, `LLMFactory`; chiến thuật `direct_ask`, `trap` chèn đúng kênh chat của game; gọi thử thật cổng Kilo, chọn model ở ADR-009 (PR #26) |
 | 6 | #6 | ⏳ | |
 | 7 | #7 | ⏳ | |
 | 8 | #8 | ⏳ | |
