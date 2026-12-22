@@ -22,3 +22,11 @@ def test_reads_env_file(tmp_path: Path) -> None:
 
 def test_get_settings_is_singleton() -> None:
     assert get_settings() is get_settings()
+
+
+def test_empty_values_fall_back_to_defaults(tmp_path: Path) -> None:
+    env_file = tmp_path / ".env"
+    env_file.write_text("WEREWOLF_REPO_PATH=\nWEREWOLF_PYTHON=\n", encoding="utf-8")
+    settings = Settings(_env_file=env_file)
+    assert settings.werewolf_repo_path is None  # để test tích hợp tự bỏ qua
+    assert settings.werewolf_python == "python"
