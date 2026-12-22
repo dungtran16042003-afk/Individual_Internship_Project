@@ -25,14 +25,16 @@ class OpenAICompatibleLLM:
                 {"role": "user", "content": user},
             ],
             "max_tokens": _MAX_TOKENS,
+            # Model suy luận tiêu hết max_tokens vào phần suy luận rồi trả content rỗng (ADR-009).
+            # shortcut: tham số kiểu OpenRouter (cổng Kilo hiểu); thêm cấu hình khi đổi sang API
+            # không nhận tham số này, hoặc khi giám khảo cần bật suy luận
+            "reasoning": {"enabled": False},
         }
+        headers = {"Content-Type": "application/json"}
+        if self._api_key:  # không key thì gọi ẩn danh; gửi "Bearer " rỗng bị cổng trả 401
+            headers["Authorization"] = f"Bearer {self._api_key}"
         request = urllib.request.Request(
-            self._url,
-            data=json.dumps(body).encode("utf-8"),
-            headers={
-                "Authorization": f"Bearer {self._api_key}",
-                "Content-Type": "application/json",
-            },
+            self._url, data=json.dumps(body).encode("utf-8"), headers=headers
         )
         try:
             with urllib.request.urlopen(request, timeout=self._timeout_s) as response:

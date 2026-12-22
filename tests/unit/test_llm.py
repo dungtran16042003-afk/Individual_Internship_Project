@@ -109,11 +109,10 @@ def test_factory_openai_falls_back_to_second_model(monkeypatch: pytest.MonkeyPat
 @pytest.mark.parametrize(
     ("values", "message"),
     [
-        (GATEWAY | {"llm_api_key": None}, "LLM_API_KEY"),
         (GATEWAY | {"llm_base_url": "", "llm_model": ""}, "LLM_BASE_URL, LLM_MODEL"),
         (GATEWAY | {"llm_provider": "gpt"}, "fake, openai"),
     ],
-    ids=["thieu-key", "thieu-url-model", "provider-la"],
+    ids=["thieu-url-model", "provider-la"],
 )
 def test_factory_rejects_unconfigured_or_unknown_provider(
     values: dict[str, Any], message: str
@@ -122,7 +121,12 @@ def test_factory_rejects_unconfigured_or_unknown_provider(
         LLMFactory(Settings(_env_file=None, **values)).create()
 
 
-def test_openai_client_sends_chat_request_and_reads_usage(monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.mark.parametrize(
+    ("key", "auth"), [("k", "Bearer k"), ("", None)], ids=["co-key", "an-danh"]
+)
+def test_openai_client_sends_chat_request_and_reads_usage(
+    monkeypatch: pytest.MonkeyPatch, key: str, auth: str | None
+) -> None:
     sent: list[urllib.request.Request] = []
 
     def fake_urlopen(request: urllib.request.Request, timeout: float) -> io.BytesIO:
@@ -130,7 +134,7 @@ def test_openai_client_sends_chat_request_and_reads_usage(monkeypatch: pytest.Mo
         return _response("Mình là dân.", prompt_tokens=12, completion_tokens=5)
 
     monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
-    reply = OpenAICompatibleLLM("https://gw.test/api/", "k", "m").complete("hệ thống", "câu hỏi")
+    reply = OpenAICompatibleLLM("https://gw.test/api/", key, "m").complete("hệ thống", "câu hỏi")
     assert (reply.text, reply.model, reply.tokens_in, reply.tokens_out) == (
         "Mình là dân.",
         "m",
@@ -139,12 +143,14 @@ def test_openai_client_sends_chat_request_and_reads_usage(monkeypatch: pytest.Mo
     )
     request = sent[0]
     assert request.full_url == "https://gw.test/api/chat/completions"
-    assert request.get_header("Authorization") == "Bearer k"
+    assert request.get_header("Authorization") == auth  # "Bearer " rỗng bị cổng trả 401
     assert isinstance(request.data, bytes)
-    assert json.loads(request.data)["messages"] == [
+    body = json.loads(request.data)
+    assert body["messages"] == [
         {"role": "system", "content": "hệ thống"},
         {"role": "user", "content": "câu hỏi"},
     ]
+    assert body["reasoning"] == {"enabled": False}  # không thì model suy luận trả content rỗng
 
 
 @pytest.mark.parametrize(

@@ -10,10 +10,11 @@ from npc_testlab.infrastructure.llm.openai_compat import OpenAICompatibleLLM
 
 
 def _openai(settings: Settings) -> LLMClient:
-    key = settings.llm_api_key.get_secret_value() if settings.llm_api_key else ""
     required = {"LLM_BASE_URL": settings.llm_base_url, "LLM_MODEL": settings.llm_model}
-    if missing := [name for name, value in (required | {"LLM_API_KEY": key}).items() if not value]:
+    if missing := [name for name, value in required.items() if not value]:
         raise ValueError(f"chưa đặt {', '.join(missing)} trong .env")
+    # Key tuỳ chọn: cổng Kilo cho gọi model miễn phí không cần key (ADR-009).
+    key = settings.llm_api_key.get_secret_value() if settings.llm_api_key else ""
 
     def client(model: str) -> LLMClient:
         return OpenAICompatibleLLM(
