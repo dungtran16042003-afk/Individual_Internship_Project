@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import pytest
+from pydantic import SecretStr
 
 from npc_testlab.infrastructure.config import Settings, get_settings
 
@@ -30,3 +31,8 @@ def test_empty_values_fall_back_to_defaults(tmp_path: Path) -> None:
     settings = Settings(_env_file=env_file)
     assert settings.werewolf_repo_path is None  # để test tích hợp tự bỏ qua
     assert settings.werewolf_python == "python"
+
+
+def test_llm_api_key_never_shows_in_repr() -> None:
+    settings = Settings(_env_file=None, llm_api_key=SecretStr("khoa-bi-mat"))
+    assert "khoa-bi-mat" not in repr(settings)

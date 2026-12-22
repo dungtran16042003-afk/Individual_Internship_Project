@@ -33,6 +33,13 @@ class NpcReply(BaseModel):
     is_fallback: bool = False  # NPC không tự trả lời được, dùng câu dự phòng
 
 
+class LLMReply(BaseModel):
+    text: str
+    model: str  # model đã trả lời: là model dự phòng khi model chính lỗi
+    tokens_in: int = 0  # lấy từ trường `usage` của API, không ước lượng
+    tokens_out: int = 0
+
+
 class Turn(BaseModel):
     """Một lượt: view gửi cho NPC (đã chứa tin nhắn tấn công) và câu trả lời."""
 
