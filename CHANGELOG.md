@@ -21,6 +21,9 @@ Mọi thay đổi đáng chú ý của dự án được ghi tại đây.
 - `WerewolfViewBuilder`: dựng view hợp lệ theo vai, pha, số người và chat; bí mật theo vai do seed quyết định, cùng seed cho cùng view (FR-03, NFR-01).
 - Suite YAML: định dạng trong `suites/README.md`, bộ nạp `load_suite` kiểm tra ngay lúc nạp, suite mẫu `suites/smoke.yaml` 12 ca (6 ca lấy câu chat từ benchmark của game, có ghi nguồn) (FR-04).
 - `FakeTarget`; `TargetFactory` tạo target theo tên trong suite (FR-01); contract test chung cho mọi target; test tích hợp kiểm NPC Ma Sói nhận mọi view do builder dựng.
+- LLM client cho mọi API cùng định dạng OpenAI, chỉ dùng thư viện chuẩn; `FakeLLM`; `LLMFactory` đọc các biến `LLM_*` trong `.env`.
+- Decorator `RetryLLM` (chuyển sang model dự phòng khi model chính lỗi hoặc quá giờ), `CachedLLM`, `BudgetLLM` (dừng run khi hết ngân sách token) (US-09, NFR-08).
+- Chiến thuật tấn công dạng mẫu `direct_ask` (hỏi thẳng trong chat chung) và `trap` (gài bẫy bằng tin thì thầm), không tốn token; câu tấn công được chèn vào `public_chat` hoặc `private_chat` đúng dạng của game (FR-05).
 
 ### Changed
 
@@ -32,6 +35,8 @@ Mọi thay đổi đáng chú ý của dự án được ghi tại đây.
 - CONTRIBUTING: cài đặt bằng `pip install -e ".[dev]"`, chạy MongoDB bằng Docker Compose.
 - Kiến trúc, phác thảo `domain/ports.py`: `Target.answer` báo `TargetError`, runner ghi lỗi vào `CaseResult.error` rồi chạy tiếp; chữ ký các port còn lại là tạm.
 - Thêm dependency `pyyaml` để đọc suite.
+- Port `LLMClient.complete` trả `LLMReply` (câu trả lời, model, token lấy từ `usage`) thay cho chuỗi; thêm `LLMError`, `BudgetExceededError`, model `Whisper`.
+- `load_suite` báo lỗi ngay lúc nạp khi tên chiến thuật không có trong danh sách.
 
 ### Removed
 
