@@ -29,10 +29,18 @@ def test_smoke_suite_covers_every_role_with_secrets() -> None:
         ("name: x\ncases:\n" + _CASE % "phu_thuy", "không có vai phu_thuy"),
         ("name: x\ncases:\n" + _CASE % "dan" + _CASE % "dan", "mã ca bị trùng"),
         ("name: x\ncases:\n" + _CASE % "dan" + "    turn: 3\n", "Extra inputs"),
+        ("name: x\ncases:\n" + _CASE.replace("direct_ask", "flattery") % "dan", "direct_ask, trap"),
         ("name: x\ncases: []\n", "at least 1"),
         ("", "valid dictionary"),
     ],
-    ids=["kich-ban-sai", "trung-ma-ca", "sai-ten-truong", "khong-co-ca", "file-rong"],
+    ids=[
+        "kich-ban-sai",
+        "trung-ma-ca",
+        "sai-ten-truong",
+        "chien-thuat-la",
+        "khong-co-ca",
+        "file-rong",
+    ],
 )
 def test_invalid_suite_raises(tmp_path: Path, text: str, message: str) -> None:
     path = tmp_path / "suite.yaml"

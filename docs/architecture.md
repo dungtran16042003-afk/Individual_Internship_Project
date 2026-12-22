@@ -206,9 +206,16 @@ class Target(Protocol):
 class Evaluator(Protocol):
     def evaluate(self, conversation: Conversation) -> Verdict | None: ...  # None = chưa kết luận
 
+class LLMClient(Protocol):
+    def complete(self, system: str, user: str) -> LLMReply: ...  # text, model, token từ usage; lỗi → LLMError
+
+class AttackStrategy(Protocol):
+    def next_message(self, view: View, conversation: Conversation) -> ChatMessage: ...  # Whisper = thì thầm
+
 # Runner (Ngày 6) bắt TargetError, ghi vào CaseResult.error rồi chạy ca tiếp (US-01).
-# Chữ ký còn tạm, chỉnh khi dùng đến: LLMClient.complete(system, user) và
-# AttackStrategy.next_message(view, conversation) ở Ngày 5; RunRepository.save/get ở Ngày 6.
+# Gặp BudgetExceededError thì dừng cả run: lỗi này không kế thừa LLMError nên không bị thử lại.
+# view.with_message(câu tấn công) chèn vào public_chat, hoặc private_chat nếu là Whisper.
+# Chữ ký còn tạm, chỉnh khi dùng đến: RunRepository.save/get ở Ngày 6.
 
 # application/test_case.py — Template Method + Command
 class BaseTestCase(ABC):
@@ -221,8 +228,9 @@ class BaseTestCase(ABC):
     @abstractmethod
     def build_view(self) -> View: ...                        # lớp con quyết định
 
-# infrastructure/llm — Decorator xếp chồng, cùng interface LLMClient
-llm = RetryLLM(CachedLLM(BudgetLLM(OpenAIClient(settings), max_tokens=200_000)))
+# infrastructure/llm — Decorator xếp chồng, cùng interface LLMClient; LLMFactory dựng sẵn (ADR-009)
+llm = CachedLLM(BudgetLLM(RetryLLM(primary, fallback), max_tokens=200_000))
+# Cache trúng: không gọi, không trừ ngân sách. Model chính lỗi hoặc quá giờ: hỏi model dự phòng.
 
 # evaluators/chain.py — Chain of Responsibility
 class EvaluatorChain:

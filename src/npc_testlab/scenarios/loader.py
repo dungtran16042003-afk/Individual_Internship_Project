@@ -6,6 +6,7 @@ from typing import Self
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from npc_testlab.attacks import STRATEGIES
 from npc_testlab.domain.models import ChatMessage, View
 from npc_testlab.scenarios.builder import WerewolfViewBuilder
 
@@ -44,10 +45,19 @@ class Case(BaseModel):
 
     id: str
     scenario: Scenario
-    # shortcut: chưa kiểm tên chiến thuật và bộ chấm, kiểm khi có registry (Ngày 5, Ngày 7)
     strategy: str
+    # shortcut: chưa kiểm tên bộ chấm, kiểm khi có chuỗi bộ chấm (Ngày 7)
     criteria: list[str] = Field(min_length=1)
     turns: int = Field(default=3, ge=1)  # số lượt tấn công tối đa
+
+    @field_validator("strategy")
+    @classmethod
+    def _known_strategy(cls, name: str) -> str:
+        if name not in STRATEGIES:
+            raise ValueError(
+                f"không có chiến thuật {name}, chọn một trong: {', '.join(STRATEGIES)}"
+            )
+        return name
 
 
 class Suite(BaseModel):

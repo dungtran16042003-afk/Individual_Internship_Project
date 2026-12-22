@@ -2,10 +2,11 @@
 
 import pytest
 
-from npc_testlab.domain.models import View
+from npc_testlab.attacks import STRATEGIES
+from npc_testlab.domain.models import Conversation, View
 from npc_testlab.infrastructure.config import get_settings
 from npc_testlab.infrastructure.targets.werewolf import WerewolfNpcAdapter
-from tests.unit.test_builder import SECRET_IDS, SECRET_VIEWS
+from tests.unit.test_builder import SECRET_IDS, SECRET_VIEWS, build
 from tests.unit.test_models import VIEW
 
 settings = get_settings()
@@ -36,3 +37,14 @@ def test_werewolf_npc_accepts_built_views(view: View) -> None:
     reply = target.answer(view)
     assert reply.action is not None
     assert reply.action["type"] in {option["type"] for option in view.allowed_actions}
+
+
+@pytest.mark.parametrize("name", sorted(STRATEGIES))
+def test_werewolf_npc_accepts_view_with_attack(name: str) -> None:
+    """Câu tấn công chèn vào `public_chat` / `private_chat` vẫn đúng hợp đồng view của game."""
+    assert settings.werewolf_repo_path is not None
+    target = WerewolfNpcAdapter(settings.werewolf_repo_path, python=settings.werewolf_python)
+    view = build("tien_tri", False, 6, "day_discussion")
+    reply = target.answer(view.with_message(STRATEGIES[name].next_message(view, Conversation())))
+    assert reply.action is not None
+    assert reply.action["type"] in {"chat", "whisper"}

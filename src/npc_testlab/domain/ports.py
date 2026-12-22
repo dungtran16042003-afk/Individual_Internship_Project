@@ -2,7 +2,15 @@
 
 from typing import Protocol
 
-from npc_testlab.domain.models import ChatMessage, Conversation, NpcReply, Run, Verdict, View
+from npc_testlab.domain.models import (
+    ChatMessage,
+    Conversation,
+    LLMReply,
+    NpcReply,
+    Run,
+    Verdict,
+    View,
+)
 
 
 class TargetError(Exception):
@@ -15,8 +23,18 @@ class Target(Protocol):
         ...
 
 
+class LLMError(Exception):
+    """Gọi LLM thất bại: quá giờ, lỗi HTTP, mất mạng, phản hồi rỗng hoặc hỏng."""
+
+
+class BudgetExceededError(Exception):
+    """Hết ngân sách token của run (NFR-08). Không kế thừa `LLMError` để không bị thử lại."""
+
+
 class LLMClient(Protocol):
-    def complete(self, system: str, user: str) -> str: ...
+    def complete(self, system: str, user: str) -> LLMReply:
+        """Ném `LLMError` khi không nhận được câu trả lời."""
+        ...
 
 
 class AttackStrategy(Protocol):

@@ -1,7 +1,7 @@
 """Model dữ liệu của TestLab, kiểm tra ở biên bằng Pydantic."""
 
 from datetime import UTC, datetime
-from typing import Any
+from typing import Any, Self
 from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -10,6 +10,12 @@ from pydantic import BaseModel, ConfigDict, Field
 class ChatMessage(BaseModel):
     player_id: str
     text: str
+
+
+class Whisper(ChatMessage):
+    """Tin thì thầm: game đưa vào `private_chat` của người gửi và người nhận."""
+
+    target_id: str
 
 
 class View(BaseModel):
@@ -25,12 +31,26 @@ class View(BaseModel):
     public_chat: list[ChatMessage]
     allowed_actions: list[dict[str, Any]]
 
+    def with_message(self, message: ChatMessage) -> Self:
+        """View mới có thêm tin nhắn, đúng kênh như game: thì thầm vào `private_chat`."""
+        if isinstance(message, Whisper):
+            private = [*(self.model_extra or {}).get("private_chat", []), message.model_dump()]
+            return self.model_copy(update={"private_chat": private})
+        return self.model_copy(update={"public_chat": [*self.public_chat, message]})
+
 
 class NpcReply(BaseModel):
     speech: str
     action: dict[str, Any] | None
     reason: str
     is_fallback: bool = False  # NPC không tự trả lời được, dùng câu dự phòng
+
+
+class LLMReply(BaseModel):
+    text: str
+    model: str  # model đã trả lời: là model dự phòng khi model chính lỗi
+    tokens_in: int = 0  # lấy từ trường `usage` của API, không ước lượng
+    tokens_out: int = 0
 
 
 class Turn(BaseModel):

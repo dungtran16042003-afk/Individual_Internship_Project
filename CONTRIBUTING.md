@@ -10,7 +10,7 @@ git config pull.ff only                  # pull không tạo merge commit thừa
 python -m venv .venv                     # rồi kích hoạt venv
 pip install -e ".[dev]"                  # code + ruff, mypy, pytest, pre-commit
 pre-commit install                       # cài hook pre-commit và commit-msg
-cp .env.example .env                     # điền đường dẫn bản fork của game (ADR-003)
+cp .env.example .env                     # điền đường dẫn bản fork của game (ADR-003), key LLM (ADR-009)
 docker compose up -d                     # MongoDB
 ```
 
