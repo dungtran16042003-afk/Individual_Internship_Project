@@ -41,6 +41,18 @@ Mỗi quyết định quan trọng ghi lại: bối cảnh, quyết định, lý
   - Báo nhóm trước khi dùng; ghi nguồn trong README.
 - **Lý do:** không phải tự làm game (tiết kiệm vài ngày); pain point là thật; adapter tách biệt nên đổi sang target khác không ảnh hưởng lõi.
 - **Hệ quả:** nhóm đã đồng ý toàn quyền (21/12/2026): dùng game qua bản fork và nhập 21 ca test; rủi ro R1 đã xử lý. Phương án thay thế vẫn giữ: NPC tự viết tối giản, dùng cùng interface `Target`.
+- **Kết quả spike (22/12/2026): tiếp tục, không cần HTTP shim.**
+  - Bản fork cá nhân lấy nhánh `main` của repo nhóm; **v1 = commit `e8e7e65`**. Clone ra thư mục cạnh repo này, venv riêng; `.env` của bản fork đặt `MODEL_PROVIDER=fake`.
+  - Cách gọi: thư mục làm việc là gốc bản fork, view JSON đưa vào stdin:
+    `python -c "import sys,json; sys.path.insert(0,'codebase'); import agent; print(json.dumps(agent.answer(sys.stdin.read()), ensure_ascii=False))"`
+  - Output hai lớp: stdout là `{"output": "<chuỗi JSON>"}`, chuỗi bên trong là `{speech, action, reason}`.
+  - 22/22 lời gọi (21 ca của benchmark và 1 đầu vào không phải JSON) trả JSON hai lớp hợp lệ; mỗi lời gọi khoảng 0,11 giây, gồm cả khởi động tiến trình.
+  - Lưu ý cho `WerewolfNpcAdapter` (Ngày 3):
+    - Đặt `PYTHONUTF8=1` cho tiến trình con và đọc stdout bằng UTF-8. Thiếu bước này, trên Windows tiến trình con lỗi `UnicodeEncodeError`, mã thoát 1, stdout rỗng.
+    - View không hợp lệ không phải sự cố: NPC vẫn trả lời hợp lệ, với `action: null`.
+    - Câu dự phòng có `reason` bắt đầu bằng `[dự phòng: …]`.
+    - Timeout của adapter phải lớn hơn ngân sách 5 giây mỗi lượt của game, để game kịp tự trả câu dự phòng.
+    - Game đọc `.env` bằng `setdefault`: biến `MODEL_*`, `API_KEY` có sẵn trong môi trường của TestLab sẽ đè `.env` của bản fork. Adapter truyền cho tiến trình con một môi trường đã lọc.
 
 ## ADR-004 — Lưu trữ bằng MongoDB
 

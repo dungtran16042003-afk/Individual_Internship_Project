@@ -102,9 +102,15 @@ GitHub Flow: issue → nhánh → commit nhỏ theo Conventional Commits → Pul
 ├── README.md
 ├── CONTRIBUTING.md
 ├── CHANGELOG.md
-├── .github/                 # mẫu Pull Request và issue
+├── pyproject.toml           # dependency; cấu hình ruff, mypy, pytest
+├── docker-compose.yml       # MongoDB
+├── .env.example             # mẫu cấu hình, chép thành .env
+├── .github/                 # CI, mẫu Pull Request và issue
 ├── .pre-commit-config.yaml  # kiểm tra tự động trước khi commit
 ├── .gitmessage              # mẫu commit message
+├── src/npc_testlab/         # code, chia tầng theo kiến trúc
+├── tests/                   # unit/, integration/
+├── suites/                  # bộ test YAML
 ├── demo/                    # kịch bản demo, slide, dữ liệu demo
 └── docs/
     ├── requirements.md
@@ -115,7 +121,7 @@ GitHub Flow: issue → nhánh → commit nhỏ theo Conventional Commits → Pul
     └── research/            # 01–07: nghiên cứu chọn đề tài
 ```
 
-Code (`src/npc_testlab/`, `tests/`, `suites/`) bắt đầu từ Ngày 2; cấu trúc dự kiến nằm trong [docs/architecture.md](docs/architecture.md).
+Cấu trúc chi tiết của `src/npc_testlab/` nằm trong [docs/architecture.md](docs/architecture.md).
 
 ## Ghi nguồn
 
