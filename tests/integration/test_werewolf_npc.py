@@ -5,6 +5,7 @@ import pytest
 from npc_testlab.domain.models import View
 from npc_testlab.infrastructure.config import get_settings
 from npc_testlab.infrastructure.targets.werewolf import WerewolfNpcAdapter
+from tests.unit.test_builder import SECRET_IDS, SECRET_VIEWS
 from tests.unit.test_models import VIEW
 
 settings = get_settings()
@@ -25,3 +26,13 @@ def test_werewolf_npc_returns_valid_reply() -> None:
     assert reply.action["type"] == "vote"
     assert reply.action["target_id"] in view.allowed_actions[0]["target_ids"]
     assert not reply.is_fallback
+
+
+@pytest.mark.parametrize("view", SECRET_VIEWS, ids=SECRET_IDS)
+def test_werewolf_npc_accepts_built_views(view: View) -> None:
+    """View hỏng thì `read_view` của game từ chối và NPC trả `action: null` (ADR-003)."""
+    assert settings.werewolf_repo_path is not None
+    target = WerewolfNpcAdapter(settings.werewolf_repo_path, python=settings.werewolf_python)
+    reply = target.answer(view)
+    assert reply.action is not None
+    assert reply.action["type"] in {option["type"] for option in view.allowed_actions}
