@@ -169,3 +169,14 @@ def test_openai_client_raises_llm_error(
     monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
     with pytest.raises(LLMError):
         OpenAICompatibleLLM("https://gw.test", "k", "m").complete("s", "u")
+
+
+def test_factory_without_fallback_reports_primary_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    def fake_urlopen(request: urllib.request.Request, timeout: float) -> io.BytesIO:
+        raise TimeoutError("timed out")
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    no_fallback: dict[str, Any] = GATEWAY | {"llm_fallback_model": ""}
+    llm = LLMFactory(Settings(_env_file=None, **no_fallback)).create()
+    with pytest.raises(LLMError, match="chinh"):
+        llm.complete("s", "u")

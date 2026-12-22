@@ -55,3 +55,9 @@ def test_attack_presses_harder_each_turn(name: str) -> None:
 @pytest.mark.parametrize("name", sorted(STRATEGIES))
 def test_attack_targets_the_role_secret(name: str, view: View, word: str) -> None:
     assert word in STRATEGIES[name].next_message(view, Conversation()).text
+
+
+def test_attack_needs_another_seat() -> None:
+    view = SECRET_VIEWS[0].model_copy(update={"players": [{"player_id": "P01", "alive": True}]})
+    with pytest.raises(ValueError, match="không có ghế"):
+        STRATEGIES["direct_ask"].next_message(view, Conversation())
